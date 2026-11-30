@@ -60,3 +60,24 @@ Independent check, Glaser et al. 2018 (Planet. Space Sci., NASA NTRS 20170007365
 20-year average: Shackleton S at -89.6866, 197.19 E (= -162.81 E), solar visibility 89.4 %, max time in shadow 66 h.
 Distance between the two points: about 21 m. Rebuilt with scripts/rebuild_polar_site.py and
 scripts/rebuild_polar_terrain.py, both of which reproduce the previously shipped files byte for byte at the old point.
+
+## 7. Other south-pole points moved to the best safe spot nearby (2026-11-30)
+The six other south-pole points were provisional region centres from a secondary source. scripts/optimize_region_point.py
+searched every point within 3 km on a 250 m grid, then 50 m around the best five, skipped any point with a 20 m slope of
+8 deg or more, and ranked the rest with LULER's own score rules over 2027-2028 at 2 m above ground (screening with the
+Sun and Earth from the old point every 6 h; final ranking with exact positions every hour). Results:
+data/validation/region_points/<id>.json. Rebuilt with rebuild_polar_site.py / rebuild_polar_terrain.py (both verified
+byte-identical at the old points for connecting-ridge, malapert-massif and nobile-rim-1 first).
+
+| site | old point | new point | moved | Sun above terrain | Earth in view | 20 m slope |
+|---|---|---|---|---|---|---|
+| connecting-ridge | -89.4632, -137.49 | -89.45157, -137.14019 | 367 m | 45.9 -> 88.1 % | 42.2 -> 48.2 % | 3.3 -> 1.8 deg |
+| peak-near-shackleton | -88.811, 123.6901 | -88.80935, 123.76945 | 71 m | 64.7 -> 87.1 % | 46.8 -> 46.8 % | 5.5 -> 2.8 deg |
+| de-gerlache-rim | -88.6834, -67.9321 | -88.58612, -67.9321 | 2950 m | 59.6 -> 82.6 % | 52.4 -> 52.6 % | 1.9 -> 1.4 deg |
+| nobile-rim-1 | -85.4381, 37.36667 | -85.52216, 37.5993 | 2609 m | 31.0 -> 57.0 % | 35.5 -> 61.1 % | 16.2 -> 1.6 deg |
+| leibnitz-beta-plateau | -85.4266, 31.74276 | -85.41176, 31.72215 | 453 m | 19.9 -> 78.8 % | 38.2 -> 65.5 % | 9.1 -> 2.6 deg |
+| malapert-massif | -85.9948, -0.23578 | -85.98798, -0.73046 | 1069 m | 21.1 -> 53.8 % | 49.3 -> 69.8 % | 6.2 -> 1.6 deg |
+
+Independent check where a published value exists: Glaser et al. 2018 (Table 2, 2 m above ground, 20-year average)
+give Connecting Ridge C1 at -89.4398, 222.83 E with 88.0 % average illumination; LULER's new Connecting ridge point is
+about 360 m from it with the Sun above the terrain 88.1 % of 2027-2028.

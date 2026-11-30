@@ -52,7 +52,7 @@ export default function Hud({ site, manifest, mastIdx, earthMin, t, start, end, 
   return (
     <div className="hud2">
       <div className="hud-name"><h2><GradientText colors={['#ffffff', '#d6e6ff', '#6fa8ff', '#ffffff']} animationSpeed={9} variant="linear" scale={2.4}>{site.name}</GradientText></h2>{action}</div>
-      <p className="meta">{site.mission} · {lat}, {lon}{site.accuracy !== 'LRO-refined' ? ' · position approximate' : ''}</p>
+      <p className="meta">{site.mission} · {lat}, {lon}{site.accuracy === 'provisional' ? ' · point picked by LULER' : site.accuracy !== 'LRO-refined' ? ' · position approximate' : ''}</p>
       <p className="stat">
         <i className={'dot ' + (sunVis ? 'ok' : 'no')} />
         <b>{sunVis ? 'Sunlit: solar power available' : 'In shadow: no solar power'}</b>

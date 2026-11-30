@@ -50,7 +50,7 @@ export default function Method({ sites, manifest, site, score }: { sites: Site[]
       <section className="doc-card">
         <h2>Limits you should know</h2>
         <ul className="doc-ul">
-          <li>South-pole sites are one point inside a NASA region of about 15 × 15 km. Near the pole the Sun skims the horizon, so 100 m can change sunlight a lot. That is why ranges are shown.</li>
+          <li>Each south-pole site is one point: the best safe spot LULER found inside a NASA region of about 15 × 15 km (within 3 km of an earlier provisional point, slope under 8°). Other spots in the region can be very different. Near the pole the Sun skims the horizon, so 100 m can change sunlight a lot. That is why ranges are shown.</li>
           <li>Terrain is NASA LOLA: 5 m where NASA has published it for a site, 20 m around the pole, about 474 m elsewhere. Boulders and small craters are not resolved.</li>
           <li>Earth in view is geometry only. It does not include ground-station schedules, antenna size or relay satellites.</li>
           <li>Power is geometry only. Dust, temperature and batteries are not modelled.</li>

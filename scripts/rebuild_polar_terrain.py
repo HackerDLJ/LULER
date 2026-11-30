@@ -48,6 +48,8 @@ def build(sid, lat, lon, out):
             json.dump({"n": nf, "px_m": 10.0, "scale": 0.1, "b64": base64.b64encode(q.tobytes()).decode()}, open(f"{out}/{sid}.fine.json", "w"))
         else:
             print("5 m tile does not cover the whole patch here; no fine patch", file=sys.stderr)
+    if "fine" not in d and os.path.exists(f"{out}/{sid}.fine.json"):
+        os.remove(f"{out}/{sid}.fine.json")  # never leave a 5 m patch from an old point behind
     return d
 
 

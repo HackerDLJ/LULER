@@ -4,6 +4,23 @@ All notable versions of LULER. Releases are tagged in git (`vX.Y.Z`).
 
 > **Versions 1 to 6** were built before the project was under version control, so their source code was not saved separately. Each of them is preserved as the **actual compiled website from that milestone**, with its real build date, on the [`history`](../../tree/history) branch, tagged `v1.0.0` to `v6.0.0`. To run one: `git checkout v3.0.0 && python3 -m http.server 8080`. The source code for every feature is on `main` from v7.0.0 on, where every change is its own commit and every release its own tag.
 
+## v7.33.0 · 2026-11-30
+- **The other six south-pole sites moved to the best safe spot in their region.** Their points were provisional region centres, often in a dip or on a slope. LULER searched within 3 km of each, skipped any ground steeper than 8°, and ranked the rest with its own score over 2027–2028:
+
+  | Site | Moved | Sunlight | Earth in view | Slope |
+  |---|---|---|---|---|
+  | Connecting ridge | 367 m | 46% → 88% | 42% → 48% | 3.3° → 1.8° |
+  | Peak near Shackleton | 71 m | 65% → 87% | 47% → 47% | 5.6° → 2.8° |
+  | de Gerlache rim | 2.95 km | 60% → 83% | 52% → 53% | 1.9° → 1.4° |
+  | Nobile rim 1 | 2.61 km | 31% → 57% | 35% → 61% | 16.2° → 1.6° |
+  | Leibnitz beta plateau | 453 m | 20% → 79% | 38% → 66% | 9.1° → 2.7° |
+  | Malapert massif | 1.07 km | 21% → 54% | 49% → 70% | 6.2° → 1.6° |
+
+- Independent check: the new Connecting ridge point is about 360 m from the C1 site of Gläser et al. (2018), which reports 88.0% illumination; LULER gets 88.1%.
+- The rebuild scripts reproduced the old files byte for byte first. The JPL Horizons check was re-run (600 comparisons, all passing).
+- Site labels now say "Best safe spot in the NASA region · point picked by LULER" instead of "Provisional region centre".
+- General mode says short nights in hours ("1 hour") instead of "0.0 days".
+
 ## v7.32.0 · 2026-11-30
 - **Shackleton rim moved to the rim itself.** The old point (89.767°S, 171.870°W) was on the steep inner wall of the crater (32.6° slope, 32.8° horizon), so it showed almost no sunlight and no Earth link. LULER traced the rim crest all the way round the crater on NASA LOLA 20 m terrain and measured every crest point. The best-lit one, **89.6868°S, 162.6824°W** (1,730 m), now has the Sun up 88% of the time, Earth in view 49%, a longest night of 67 h, a 2.8° slope and a score of 82.
 - Independent check: it lies about 20 m from the Shackleton rim site published by Gläser et al. (Planetary and Space Science 2018), which reports 89.4% sun visibility and 66 h longest shadow.

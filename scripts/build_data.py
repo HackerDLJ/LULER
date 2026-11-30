@@ -69,7 +69,7 @@ def main():
             validation="JPL Horizons observer ephemeris (see docs/validation.md)"),
         sites=[])
     G = np.asarray(hg.memmap(RAW))
-    ALL = [dict(s, group="Polar candidate regions", mission="Provisional region centre", year=None, accuracy="provisional", polar=True) for s in SITES]
+    ALL = [dict(s, group="Polar candidate regions", mission="Best-lit spot on the rim crest" if s["id"] == "shackleton-rim" else "Best safe spot in the NASA region", year=None, accuracy="provisional", polar=True) for s in SITES]
     ALL += [dict(id=i, name=n, lat=la, lon=lo, group=g, mission=m, year=y, accuracy=a, polar=False) for (i, n, la, lo, g, m, y, a) in CATALOG]
     common_done = False
     for s in ALL:

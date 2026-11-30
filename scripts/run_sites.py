@@ -15,13 +15,13 @@ RAW = "data/raw"
 # PROVISIONAL: region centres as reported from NASA's 2025 Lunar Surface Data Book by a public
 # student repo. Replace with the official list from the challenge page.
 SITES = [
-    ("Connecting ridge", -89.4632, -137.49000),
+    ("Connecting ridge", -89.45157, -137.14019),
     ("Shackleton rim", -89.68676, -162.68243),
-    ("Peak near Shackleton", -88.8110, 123.69010),
-    ("de Gerlache rim", -88.6834, -67.93210),
-    ("Nobile rim 1", -85.4381, 37.36667),
-    ("Leibnitz beta plateau", -85.4266, 31.74276),
-    ("Malapert massif", -85.9948, -0.23578),
+    ("Peak near Shackleton", -88.80935, 123.76945),
+    ("de Gerlache rim", -88.58612, -67.9321),
+    ("Nobile rim 1", -85.52216, 37.5993),
+    ("Leibnitz beta plateau", -85.41176, 31.72215),
+    ("Malapert massif", -85.98798, -0.73046),
 ]
 MAST = float(os.environ.get("MAST_M", "2.0"))
 N_AZ = 1440

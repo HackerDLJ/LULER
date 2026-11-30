@@ -1,7 +1,7 @@
 
 
 *******************************************************************************
-Ephemeris / API_USER Sun Nov 29 21:35:27 2026 Pasadena, USA      / Horizons    
+Ephemeris / API_USER Sun Nov 29 23:45:12 2026 Pasadena, USA      / Horizons    
 *******************************************************************************
 Target body name: Earth (399)                     {source: DE441}
 Center body name: Moon (301)                      {source: DE441}
