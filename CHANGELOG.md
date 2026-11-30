@@ -4,6 +4,11 @@ All notable versions of LULER. Releases are tagged in git (`vX.Y.Z`).
 
 > **Versions 1 to 6** were built before the project was under version control, so their source code was not saved separately. Each of them is preserved as the **actual compiled website from that milestone**, with its real build date, on the [`history`](../../tree/history) branch, tagged `v1.0.0` to `v6.0.0`. To run one: `git checkout v3.0.0 && python3 -m http.server 8080`. The source code for every feature is on `main` from v7.0.0 on, where every change is its own commit and every release its own tag.
 
+## v7.32.0 · 2026-11-30
+- **Shackleton rim moved to the rim itself.** The old point (89.767°S, 171.870°W) was on the steep inner wall of the crater (32.6° slope, 32.8° horizon), so it showed almost no sunlight and no Earth link. LULER traced the rim crest all the way round the crater on NASA LOLA 20 m terrain and measured every crest point. The best-lit one, **89.6868°S, 162.6824°W** (1,730 m), now has the Sun up 88% of the time, Earth in view 49%, a longest night of 67 h, a 2.8° slope and a score of 82.
+- Independent check: it lies about 20 m from the Shackleton rim site published by Gläser et al. (Planetary and Space Science 2018), which reports 89.4% sun visibility and 66 h longest shadow.
+- New scripts rebuild one south-pole site without touching the others (`rebuild_polar_site.py`, `rebuild_polar_terrain.py`); both reproduce the previously shipped files byte for byte. The JPL Horizons check was re-run (still 600 comparisons, all passing).
+
 ## v7.31.0 · 2026-11-30
 - Best-dates chart is easier to read:
   - colours now use a fixed scale, so a colour always means the same number (before, they were stretched between whatever lowest and highest values were on screen)

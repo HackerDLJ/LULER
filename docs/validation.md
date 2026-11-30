@@ -48,3 +48,15 @@ Result: elevation differences <= 0.0004 deg for the Earth and <= 0.0001 deg for 
 - Region-centre coordinates are provisional (from NASA's 2025 Lunar Surface Data Book as quoted by a public repo).
 - "Shackleton rim" centre: 0% Earth, 9% sunlit, horizon mean 12 deg: on an inner slope. Check against official site list.
 - Compare annual illumination with a published NASA/LOLA illumination product.
+
+## 6. Shackleton rim point moved to the rim crest (2026-11-30)
+The old point (-89.7668, -171.87) had a 32.6 deg slope and a 32.8 deg horizon: it sits on the inner crater wall.
+scripts/find_rim_point.py traced the rim crest (highest point on each bearing, 0.7-1.4 crater radii from the
+IAU centre 89.67 S 129.78 E, diameter 21 km) on LOLA LDEM_85S_20M and measured each crest point 2 m above
+ground over 2027-2028 (results: data/validation/shackleton_rim_scan.json). Refined at 0.5 deg / 10 m steps, hourly:
+  best point -89.68676, -162.68243 (bearing 126 deg, 10.85 km from centre), elevation 1730 m,
+  Sun above horizon 88.0 %, Earth 48.6 %, longest night 67 h, max horizon 1.33 deg, 5 m slope 2.8 deg.
+Independent check, Glaser et al. 2018 (Planet. Space Sci., NASA NTRS 20170007365), Table 2, 2 m above ground,
+20-year average: Shackleton S at -89.6866, 197.19 E (= -162.81 E), solar visibility 89.4 %, max time in shadow 66 h.
+Distance between the two points: about 21 m. Rebuilt with scripts/rebuild_polar_site.py and
+scripts/rebuild_polar_terrain.py, both of which reproduce the previously shipped files byte for byte at the old point.

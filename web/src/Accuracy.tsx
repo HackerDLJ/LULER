@@ -76,6 +76,7 @@ export default function Accuracy() {
           <li>The horizon code matches an exact answer on synthetic terrain to within 0.01°.</li>
           <li>The terrain map orientation was confirmed with the deepest points of Shackleton, Shoemaker, Faustini and Haworth craters and the heights of Malapert and Nobile.</li>
           <li>Numbers computed in your browser match the independent Python calculation to within 0.04 percentage points.</li>
+          <li>Shackleton rim: the best-lit point LULER found on the rim crest lies about 20 m from the site published by Gläser et al. (2018). Sun visible 88.0% (2027–2028) against 89.4% (their 20-year average); longest shadow 67 h against 66 h.</li>
         </ul>
         <p className="doc-sub"><a href={GH + 'blob/main/docs/validation.md'} target="_blank" rel="noreferrer">Full validation log</a></p>
       </section>

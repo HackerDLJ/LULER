@@ -23,12 +23,12 @@
   }
  },
  "shackleton-rim": {
-  "elev_m": 771.3,
-  "slope_deg": 34.39,
+  "elev_m": 1729.9,
+  "slope_deg": 0.98,
   "slope_baseline_m": 40,
-  "slope_mean_deg": 32.2,
-  "slope_max_deg": 53.09,
-  "relief_m": 1383,
+  "slope_mean_deg": 16.54,
+  "slope_max_deg": 61.83,
+  "relief_m": 565,
   "area_km": 2.0,
   "source": "NASA LRO LOLA polar grid LDEM_85S_20M",
   "resolution_m": 20,
@@ -36,12 +36,12 @@
   "fine": {
    "src": "NASA PGDA 5 m LOLA DEM, Site04 (Barker et al. 2021)",
    "px_m": 5,
-   "slope_center_deg": 32.63,
-   "slope_mean_50m_deg": 32.07,
-   "slope_max_50m_deg": 42.12,
-   "relief_50m_m": 67.1,
-   "z_err_m": 0.23,
-   "elev_m": 769.7,
+   "slope_center_deg": 2.83,
+   "slope_mean_50m_deg": 4.91,
+   "slope_max_50m_deg": 15.14,
+   "relief_50m_m": 8.9,
+   "z_err_m": 0.13,
+   "elev_m": 1730.2,
    "patch": "inner 4 km square at 10 m spacing"
   }
  },

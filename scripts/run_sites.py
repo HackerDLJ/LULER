@@ -16,7 +16,7 @@ RAW = "data/raw"
 # student repo. Replace with the official list from the challenge page.
 SITES = [
     ("Connecting ridge", -89.4632, -137.49000),
-    ("Shackleton rim", -89.7668, -171.87000),
+    ("Shackleton rim", -89.68676, -162.68243),
     ("Peak near Shackleton", -88.8110, 123.69010),
     ("de Gerlache rim", -88.6834, -67.93210),
     ("Nobile rim 1", -85.4381, 37.36667),
