@@ -5,7 +5,7 @@ import { KEEP_OUT, SURFACE, SITE_SOURCES, moonKm } from './sources';
 
 export interface Scenario {
   site: Site; series: HourSeries; stats: Stats; ranges: Record<string, { min: number; max: number }>;
-  score: Score; startIso: string; days: number; mastM: number; earthMinDeg: number; startHour: number; endHour: number; t0: number; stepS: number;
+  score: Score; startIso: string; days: number; mastM: number; earthMinDeg: number; startHour: number; endHour: number; nowHour: number; t0: number; stepS: number;
 }
 
 const ll = (lat: number, lon: number) => `${Math.abs(lat).toFixed(4)}°${lat < 0 ? 'S' : 'N'} ${Math.abs(lon).toFixed(4)}°${lon < 0 ? 'W' : 'E'}`;

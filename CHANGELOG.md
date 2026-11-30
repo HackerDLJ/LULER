@@ -4,6 +4,9 @@ All notable versions of LULER. Releases are tagged in git (`vX.Y.Z`).
 
 > **Versions 1 to 6** were built before the project was under version control, so their source code was not saved separately. Each of them is preserved as the **actual compiled website from that milestone**, with its real build date, on the [`history`](../../tree/history) branch, tagged `v1.0.0` to `v6.0.0`. To run one: `git checkout v3.0.0 && python3 -m http.server 8080`. The source code for every feature is on `main` from v7.0.0 on, where every change is its own commit and every release its own tag.
 
+## v7.30.0 · 2026-11-30
+- **Simple / Pro** detail level (on the site page's share bar and in Settings → General; remembered on this device). Simple (default) adds a plain-language summary of the stay. Pro adds the exact Sun and Earth direction and height at the current hour, the share of the Sun's disc visible, and the hourly CSV download.
+
 ## v7.29.0 · 2026-11-30
 - New **Dates → Launch delayed?** planner: enter the planned site, landing date and delay, and LULER scores every site on every day the lander could still arrive (same score as the rest of the app). It shows the original plan, the same site delayed, the same site's best day, and the best alternatives with what you gain or lose. "Open this plan" jumps to it.
 - Phones: the calendar now shows the whole month (it was cut after three rows), and long site names no longer push the settings button off screen.

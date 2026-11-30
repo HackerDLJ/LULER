@@ -6,6 +6,7 @@ export interface Settings {
   // General / main page
   showIntro: boolean;
   reduceMotion: boolean;
+  detail: 'simple' | 'pro';
   compactHud: boolean;
   // 3D & graphics
   quality: 'low' | 'balanced' | 'high';
@@ -37,7 +38,7 @@ export const PROVIDERS: Record<Provider, { name: string; url: string; keyHint: s
 };
 
 const DEFAULTS: Settings = {
-  showIntro: true, reduceMotion: false, compactHud: false,
+  showIntro: true, reduceMotion: false, detail: 'simple', compactHud: false,
   quality: 'balanced', shadows: true, bloom: true,
   layerGrid: false, layerHistorical: true, layerCandidates: true, labels: true,
   aiProvider: 'google', aiBaseUrl: PROVIDERS.google.url, aiKey: '', aiModel: '', aiModels: [], liveModel: 'gemini-3.1-flash-live-preview', liveModels: [], voice: 'Puck', nasaKey: '',

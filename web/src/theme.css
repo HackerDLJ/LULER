@@ -858,3 +858,10 @@ body.ui-hide .app .stage .nm-chip{opacity:0;filter:blur(10px);pointer-events:non
 }
 @media (max-width:760px){.app:has(.subtabs) .calwrap{top:216px}}
 @media (max-width:560px){.app .sitepick>button{max-width:25vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+.scbar-mode{flex:0 0 auto}
+.scbar-x{flex:1 1 100%;margin:2px 0 0;font-size:13.5px;line-height:1.5;color:#c9d6ef}
+.scbar-x.mono{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12.5px;color:#b8c8e6;font-variant-numeric:tabular-nums}
+.scbar-x.mono span:first-child{color:#8fb3ff}
+.app .scbar .scbar-mode button{all:unset;padding:7px 14px;border-radius:999px;font:500 13px var(--sans);color:#b9c7e2;cursor:pointer;background:transparent;border:0}
+.app .scbar .scbar-mode button.on{background:linear-gradient(180deg,#5b8ef0,#3a64c4)!important;color:#fff!important;border-color:transparent!important}
+.app .scbar .scbar-mode button:not(.on){background:transparent!important;border-color:transparent!important;box-shadow:none!important}
