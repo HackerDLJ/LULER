@@ -4,6 +4,7 @@
 LULER is an interactive 3D mission planner that scores lunar landing sites using real NASA data: terrain, sunlight, Earth visibility, slope, and craters. It flies the whole mission from a Saturn V launch to a hazard-avoiding touchdown.
 
 Built by **Team JATABELS** for the **NASA Space Apps Challenge 2026**.
+
 But this Project will continue even after the Hackathon because the developer is so Passionate about it. 
 
 > Unofficial project. Not a NASA product. All scientific inputs come from public NASA data.
