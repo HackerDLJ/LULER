@@ -4,6 +4,12 @@ All notable versions of LULER. Releases are tagged in git (`vX.Y.Z`).
 
 > **Versions 1 to 6** were built before the project was under version control, so their source code was not saved separately. Each of them is preserved as the **actual compiled website from that milestone**, with its real build date, on the [`history`](../../tree/history) branch, tagged `v1.0.0` to `v6.0.0`. To run one: `git checkout v3.0.0 && python3 -m http.server 8080`. The source code for every feature is on `main` from v7.0.0 on, where every change is its own commit and every release its own tag.
 
+## v7.28.0 · 2026-11-30
+- New share and export bar on the site page:
+  - **Share link** copies (or, on phones, shares) a link that opens the exact site, dates and settings.
+  - **Hourly data (CSV)** downloads every hour of the chosen window: Sun and Earth direction and height, share of the Sun's disc visible, and whether each clears the terrain.
+  - **Mission report (PDF)** opens a one-page printable report: score breakdown, power and link with ±100 m ranges, nearest hardware and the site's source.
+
 ## v7.27.0 · 2026-11-30
 - New **Already on the surface** section on the site page: the nearest landers, rovers and impact sites from NASA NSSDCA's list, with distances, LRO image links, and a check against NASA's 2011 keep-out distances (2 km from landed spacecraft, 0.5 km from impact sites). Example: Apollo 12 shows Surveyor 3 at 158 m, matching NASA's "about 155 m".
 

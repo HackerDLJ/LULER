@@ -42,6 +42,7 @@ import About from './About';
 import Method from './Method';
 import Accuracy from './Accuracy';
 import Nearby from './Nearby';
+import ScenarioBar from './ScenarioBar';
 import SpecularButton from './rb/SpecularButton.jsx';
 import PillNav from './rb/PillNav.jsx';
 import BorderGlow from './rb/BorderGlow.jsx';
@@ -356,6 +357,7 @@ function Navigator({ ds, onHome }: { ds: Dataset; onHome: () => void }) {
         )
       )}
       {view !== 'settings' && view !== 'ai' && view !== 'team' && view !== 'method' && view !== 'accuracy' && <div className="below">
+      <ScenarioBar sc={{ site: sites[s.a], series: cache.get(s.a, s.mast, 0, s.earth), stats: sa.center, ranges: sa.ranges, score: scoreA, startIso: fmtDay(day), days: s.len, mastM: manifest.masts_m[s.mast], earthMinDeg: s.earth, startHour: start, endHour: end, t0: Date.parse(manifest.start_utc) / 1000, stepS: manifest.step_s }} />
       <Compare3 sites={sites} picks={pick3} scores={scores3} onPick={(slot, i) => setPick3((p) => p.map((v, k) => (k === slot ? i : v)))} onOpen={(i) => { pickSite(i); setView('orbit'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
       <MoonVsEarth stats={sa.center} mastM={manifest.masts_m[s.mast]} lat={sites[s.a].lat} />
       <LiveNasa site={sites[s.a]} />
