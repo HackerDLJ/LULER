@@ -4,6 +4,13 @@ All notable versions of LULER. Releases are tagged in git (`vX.Y.Z`).
 
 > **Versions 1 to 6** were built before the project was under version control, so their source code was not saved separately. Each of them is preserved as the **actual compiled website from that milestone**, with its real build date, on the [`history`](../../tree/history) branch, tagged `v1.0.0` to `v6.0.0`. To run one: `git checkout v3.0.0 && python3 -m http.server 8080`. The source code for every feature is on `main` from v7.0.0 on, where every change is its own commit and every release its own tag.
 
+## v7.34.0 · 2026-11-30
+- **Launch-delay planner can keep clear of hardware already on the Moon.** A new tick box drops any site within NASA's 2011 keep-out distances (2 km from landers, 0.5 km from impact sites), using the NSSDCA list. Cards that fall inside a keep-out zone are flagged.
+- **One plain sentence per option**, the same wording used on the site page (sunlight, Earth in view, longest night).
+- **Public plans shown only where sourced**: CLPS task orders and NASA Artemis III regions, nothing guessed.
+- **Every site, best day**: a full ranked table under the top six, with the score change versus the original plan.
+- **Save plan (PDF)**: a printable plan with the original, the delayed option and the full ranking.
+
 ## v7.33.0 · 2026-11-30
 - **The other six south-pole sites moved to the best safe spot in their region.** Their points were provisional region centres, often in a dip or on a slope. LULER searched within 3 km of each, skipped any ground steeper than 8°, and ranked the rest with its own score over 2027–2028:
 

@@ -1,16 +1,7 @@
 import { useState } from 'react';
 import { downloadCsv, openReport, shareScenario, type Scenario } from './report';
 import { setSettings, useSettings } from './settings';
-
-/** Plain-language reading of the stats, for General mode. Thresholds match the colours used elsewhere. */
-function plain(sc: Scenario) {
-  const st = sc.stats;
-  const sun = st.sunUpPct >= 70 ? 'Lots of sunlight' : st.sunUpPct >= 40 ? 'Sunlight about half the time' : st.sunUpPct > 0 ? 'Mostly dark' : 'No sunlight';
-  const earth = st.earthUpPct >= 80 ? 'Earth almost always in view' : st.earthUpPct >= 40 ? 'Earth in view part of the time' : st.earthUpPct > 0 ? 'Earth rarely in view, so a relay satellite would help' : 'Earth never in view, so a relay satellite is needed';
-  const h = Math.round(st.longestDarkH);
-  const night = h < 1 ? 'no night at all' : h < 48 ? `the longest night lasts ${h} hour${h === 1 ? '' : 's'}` : `the longest night lasts ${(h / 24).toFixed(1)} days`;
-  return `${sun}, ${earth}, and ${night}.`;
-}
+import { plainStay } from './plain';
 
 /** Share, export and print the exact scenario on screen, plus the General / Expert switch. */
 export default function ScenarioBar({ sc }: { sc: Scenario }) {
@@ -39,7 +30,7 @@ export default function ScenarioBar({ sc }: { sc: Scenario }) {
           <span>Earth az {s.earthAz[i].toFixed(2)}° · el {s.earthEl[i].toFixed(3)}° · {se.earthUp[i] ? 'in view' : 'hidden'}</span>
           <span>Power {sc.stats.powerPct.toFixed(1)}% · both {sc.stats.bothPct.toFixed(1)}% · longest silence {(sc.stats.longestCommGapH / 24).toFixed(2)} d</span>
         </p>
-      ) : <p className="scbar-x">{plain(sc)}</p>}
+      ) : <p className="scbar-x">{plainStay(sc.stats)}</p>}
       <span className="scbar-msg" role="status" aria-live="polite">{msg}</span>
     </section>
   );

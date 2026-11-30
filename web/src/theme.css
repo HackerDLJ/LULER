@@ -872,3 +872,9 @@ body.ui-hide .app .stage .nm-chip{opacity:0;filter:blur(10px);pointer-events:non
 .hmap-bar{height:10px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
 .hmap-ticks{display:flex;justify-content:space-between;font-size:11.5px;color:#93a5c9;margin-top:4px;font-variant-numeric:tabular-nums}
 @media (max-width:760px){.hmap-key{margin-left:0}}
+.dl-plain{margin:2px 0 0;font-size:13px;line-height:1.45;color:#c9d6ef}
+.dl-tag{align-self:flex-start;font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(111,168,255,.14);color:#b9d0ff}
+.dl-tag.warn{background:rgba(255,159,107,.14);color:#ffc4a0}
+.dl-tbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.dl-tbar h2{margin:0}
+.dl-acts{display:flex;gap:8px;flex-wrap:wrap}.dl-acts .doc-btn{margin-top:0}
+.dl-t td:last-child{min-width:240px;color:#c3d0ea}
