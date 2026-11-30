@@ -1,9 +1,10 @@
 # LULER · Lunar Landing Site Navigator
 
 **Where on the Moon can you land, and when?**
-LULER is an interactive 3D mission planner that scores lunar landing sites using real NASA data: terrain, sunlight, Earth visibility, slope and craters. It flies the whole mission from a Saturn V launch to a hazard-avoiding touchdown.
+LULER is an interactive 3D mission planner that scores lunar landing sites using real NASA data: terrain, sunlight, Earth visibility, slope, and craters. It flies the whole mission from a Saturn V launch to a hazard-avoiding touchdown.
 
 Built by **Team JATABELS** for the **NASA Space Apps Challenge 2026**.
+But this Project will be continued even after the Hackathon becaus the Developer of this Project is so Passionate about this project. 
 
 > Unofficial project. Not a NASA product. All scientific inputs come from public NASA data.
 
