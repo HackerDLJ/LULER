@@ -41,6 +41,7 @@ import Heatmap from './Heatmap';
 import About from './About';
 import Method from './Method';
 import Accuracy from './Accuracy';
+import Nearby from './Nearby';
 import SpecularButton from './rb/SpecularButton.jsx';
 import PillNav from './rb/PillNav.jsx';
 import BorderGlow from './rb/BorderGlow.jsx';
@@ -358,6 +359,7 @@ function Navigator({ ds, onHome }: { ds: Dataset; onHome: () => void }) {
       <Compare3 sites={sites} picks={pick3} scores={scores3} onPick={(slot, i) => setPick3((p) => p.map((v, k) => (k === slot ? i : v)))} onOpen={(i) => { pickSite(i); setView('orbit'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
       <MoonVsEarth stats={sa.center} mastM={manifest.masts_m[s.mast]} lat={sites[s.a].lat} />
       <LiveNasa site={sites[s.a]} />
+      <Nearby site={sites[s.a]} />
       <h2 className="below-h">Two sites side by side, and the best dates</h2>
       <p className="below-note">Change the dates, stay length, array height, Earth margin or the second site in <button type="button" className="linkish" onClick={() => openSettings('general')}>Settings</button>.</p>
 

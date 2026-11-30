@@ -805,3 +805,14 @@ body.ui-hide .app .stage .nm-chip{opacity:0;filter:blur(10px);pointer-events:non
   .doc-t.stack tfoot td{display:inline-block;margin-right:10px}
   .doc-t.stack tfoot td[data-l]::before{display:none}
 }
+/* Already on the surface */
+.near .live-card a{color:#9cc2ff}
+.near-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.near-list li{display:grid;grid-template-columns:10px 1fr auto;gap:12px;align-items:center;padding:9px 4px;border-bottom:1px solid rgba(150,185,255,.08)}
+.near-dot{width:9px;height:9px;border-radius:50%;background:#6fa8ff;box-shadow:0 0 0 3px rgba(111,168,255,.15)}
+.near-dot.impact{background:#ff9f6b;box-shadow:0 0 0 3px rgba(255,159,107,.15)}
+.near-n{display:flex;flex-direction:column;min-width:0}.near-n b{font-size:14px;font-weight:600;color:#eef3ff;overflow:hidden;text-overflow:ellipsis}
+.near-n small{font-size:12px;color:#8fa1c3}
+.near-d{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-variant-numeric:tabular-nums;font-size:14px;color:#dfe8ff;white-space:nowrap}
+.near-d a{font-size:11px;color:#8fb3ff;text-decoration:none}
+.live-note.big{font-size:14.5px;color:#d7e1f6;line-height:1.55}
