@@ -4,6 +4,12 @@ All notable versions of LULER. Releases are tagged in git (`vX.Y.Z`).
 
 > **Versions 1 to 6** were built before the project was under version control, so their source code was not saved separately. Each of them is preserved as the **actual compiled website from that milestone**, with its real build date, on the [`history`](../../tree/history) branch, tagged `v1.0.0` to `v6.0.0`. To run one: `git checkout v3.0.0 && python3 -m http.server 8080`. The source code for every feature is on `main` from v7.0.0 on, where every change is its own commit and every release its own tag.
 
+## v7.26.0 · 2026-11-30
+- New **Team → How it works** page: LULER's exact score (six factors, points, thresholds, Good/Fair/Poor), a worked example for the selected site, what every number means, honest limits, and the source of every site.
+- New **Team → Accuracy** page: 600 comparisons with NASA JPL Horizons (25 sites × 12 dates × Sun and Earth). Sun height agrees to better than 0.0001°, Earth to 0.001°, direction to the 0.01° storage step. Script, raw Horizons replies and an automatic test are in the repo.
+- Score rules now live in one table that both the score and the page read (scores unchanged, checked on 4,000 cases).
+- Landed-spacecraft positions checked against NASA NSSDCA's table of spacecraft on the Moon (all within 300 m, most within 40 m).
+
 ## v7.25.1 · 2026-11-30
 - Added the Google Search Console verification file so LULER can appear in Google Search.
 - Added `robots.txt` and `sitemap.xml` (home page and LULER Rover).
