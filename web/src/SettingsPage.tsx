@@ -64,7 +64,7 @@ export default function SettingsPage({ plan, initial = 'general' }: { plan: Plan
             <Row title="Show the welcome page on launch" hint="Off: open straight into the Moon view."><Toggle label="Welcome page" on={st.showIntro} set={(v) => setSettings({ showIntro: v })} /></Row>
             <Row title="Reduce motion" hint="Shorter, calmer animations and transitions."><Toggle label="Reduce motion" on={st.reduceMotion} set={(v) => setSettings({ reduceMotion: v })} /></Row>
             <Row title="Compact site panel" hint="Shows a shorter summary at the bottom of the 3D views."><Toggle label="Compact panel" on={st.compactHud} set={(v) => setSettings({ compactHud: v })} /></Row>
-            <Row title="Detail level" hint="Simple: plain-language answers. Pro: exact angles at the current hour and hourly data (CSV) on the site page."><Seg value={st.detail} opts={[['simple', 'Simple'], ['pro', 'Pro']]} set={(v) => setSettings({ detail: v })} /></Row>
+            <Row title="Detail level" hint="General: plain-language answers. Expert: exact angles at the current hour and hourly data (CSV) on the site page."><Seg value={st.detail} opts={[['simple', 'General'], ['pro', 'Expert']]} set={(v) => setSettings({ detail: v })} /></Row>
           </div>
         </>)}
 

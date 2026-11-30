@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { downloadCsv, openReport, shareScenario, type Scenario } from './report';
 import { setSettings, useSettings } from './settings';
 
-/** Plain-language reading of the stats, for Simple mode. Thresholds match the colours used elsewhere. */
+/** Plain-language reading of the stats, for General mode. Thresholds match the colours used elsewhere. */
 function plain(sc: Scenario) {
   const st = sc.stats;
   const sun = st.sunUpPct >= 70 ? 'Lots of sunlight' : st.sunUpPct >= 40 ? 'Sunlight about half the time' : st.sunUpPct > 0 ? 'Mostly dark' : 'No sunlight';
@@ -11,7 +11,7 @@ function plain(sc: Scenario) {
   return `${sun}, ${earth}, and ${night}.`;
 }
 
-/** Share, export and print the exact scenario on screen, plus the Simple / Pro switch. */
+/** Share, export and print the exact scenario on screen, plus the General / Expert switch. */
 export default function ScenarioBar({ sc }: { sc: Scenario }) {
   const { detail } = useSettings();
   const pro = detail === 'pro';
@@ -23,8 +23,8 @@ export default function ScenarioBar({ sc }: { sc: Scenario }) {
     <section className="scbar" aria-label="Share or export this scenario">
       <div className="scbar-t"><b>{s.name}</b><span>{sc.days}-day stay from {sc.startIso} · score {sc.score.total}</span></div>
       <div className="st-seg scbar-mode" role="group" aria-label="Detail level">
-        <button type="button" className={pro ? '' : 'on'} aria-pressed={!pro} onClick={() => setSettings({ detail: 'simple' })}>Simple</button>
-        <button type="button" className={pro ? 'on' : ''} aria-pressed={pro} onClick={() => setSettings({ detail: 'pro' })}>Pro</button>
+        <button type="button" className={pro ? '' : 'on'} aria-pressed={!pro} onClick={() => setSettings({ detail: 'simple' })}>General</button>
+        <button type="button" className={pro ? 'on' : ''} aria-pressed={pro} onClick={() => setSettings({ detail: 'pro' })}>Expert</button>
       </div>
       <div className="scbar-b">
         <button type="button" onClick={async () => { const r = await shareScenario(`LULER · ${s.name}`); say(r === 'copied' ? 'Link copied' : r === 'failed' ? 'Could not copy the link' : ''); }}>Share link</button>
