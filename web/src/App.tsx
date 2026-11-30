@@ -43,6 +43,7 @@ import Method from './Method';
 import Accuracy from './Accuracy';
 import Nearby from './Nearby';
 import ScenarioBar from './ScenarioBar';
+import DelayPlanner from './DelayPlanner';
 import SpecularButton from './rb/SpecularButton.jsx';
 import PillNav from './rb/PillNav.jsx';
 import BorderGlow from './rb/BorderGlow.jsx';
@@ -111,7 +112,7 @@ function Navigator({ ds, onHome }: { ds: Dataset; onHome: () => void }) {
   // Stable identity so Hud's playback interval isn't torn down and recreated on every tick.
   const onScrub = useCallback((v: number) => setS((o) => ({ ...o, scrub: v })), []);
   const [cesiumFail, setCesiumFail] = useState(false);
-  const [view, setViewRaw] = useState<'globe' | 'orbit' | 'lander' | 'descent' | 'map' | 'calendar' | 'craft' | 'cesium' | 'mission' | 'timeline' | 'settings' | 'ai' | 'team' | 'method' | 'accuracy' | 'rover'>('globe');
+  const [view, setViewRaw] = useState<'globe' | 'orbit' | 'lander' | 'descent' | 'map' | 'calendar' | 'craft' | 'cesium' | 'mission' | 'timeline' | 'settings' | 'ai' | 'team' | 'method' | 'accuracy' | 'delay' | 'rover'>('globe');
   useGSAP(() => { // smooth GSAP entrance for panels on every view change
     const els = gsap.utils.toArray<HTMLElement>('.app .subtabs, .app .hud2, .app .drive, .app .viewpanel, .app .sitepanel, .app .site-wheel, .app .hud-bottom, .app .below > *');
     gsap.fromTo(els, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power2.out', stagger: 0.03, clearProps: 'transform,opacity,visibility' });
@@ -250,7 +251,7 @@ function Navigator({ ds, onHome }: { ds: Dataset; onHome: () => void }) {
     </>
   );
   const VIEWS: [typeof view, string, string][] = [['globe', 'Moon', 'Pick a landing site on the 3D Moon'], ['orbit', 'Site', 'Terrain, slope and comparison'], ['rover', 'Surface', 'Stand there and drive around'], ['calendar', 'Dates', 'Best days to land'], ['team', 'Team', 'Team JATABELS']];
-  const activeTab = view === 'lander' ? 'rover' : view === 'method' || view === 'accuracy' ? 'team' : view === 'map' || view === 'timeline' ? 'globe' : view === 'descent' || view === 'craft' || view === 'cesium' || view === 'mission' ? 'orbit' : view;
+  const activeTab = view === 'lander' ? 'rover' : view === 'method' || view === 'accuracy' ? 'team' : view === 'delay' ? 'calendar' : view === 'map' || view === 'timeline' ? 'globe' : view === 'descent' || view === 'craft' || view === 'cesium' || view === 'mission' ? 'orbit' : view;
   const chrome = (
     <>
       <div className="brand" role="button" tabIndex={0} title="Back to the front page" onClick={onHome} onKeyDown={(e) => e.key === 'Enter' && onHome()} style={{ cursor: 'pointer' }}><b>LULER</b><span><ShinyText text="LUNAR LANDING SITE NAVIGATOR" color="#8d8c86" shineColor="#ffffff" speed={3.2} delay={2.5} /></span></div>
@@ -261,6 +262,9 @@ function Navigator({ ds, onHome }: { ds: Dataset; onHome: () => void }) {
       <div className="pickers">{pickers}</div>
       {(view === 'globe' || view === 'map' || view === 'timeline') && (
         <SubTabs items={[['globe', '3D globe'], ['map', 'Flat map + coordinates'], ['timeline', 'Mission timeline']]} value={view} onPick={(v) => setView(v as typeof view)} />
+      )}
+      {(view === 'calendar' || view === 'delay') && (
+        <SubTabs items={[['calendar', 'Calendar'], ['delay', 'Launch delayed?']]} value={view} onPick={(v) => setView(v as typeof view)} />
       )}
       {(view === 'team' || view === 'method' || view === 'accuracy') && (
         <SubTabs items={[['team', 'Team'], ['method', 'How it works'], ['accuracy', 'Accuracy']]} value={view} onPick={(v) => setView(v as typeof view)} />
@@ -292,7 +296,7 @@ function Navigator({ ds, onHome }: { ds: Dataset; onHome: () => void }) {
   return (
     <>
       {zoomHint && <div className="zoom-hint" role="status">Pinch or hold <b>{/Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent) ? '⌘' : 'Ctrl'}</b> + scroll to zoom · scroll to move down the page</div>}
-      {view === 'settings' || view === 'ai' || view === 'team' || view === 'method' || view === 'accuracy' ? (
+      {view === 'settings' || view === 'ai' || view === 'team' || view === 'method' || view === 'accuracy' || view === 'delay' ? (
         <div className="stage page-stage">
           {chrome}
           <div className="page-body">
@@ -304,7 +308,7 @@ function Navigator({ ds, onHome }: { ds: Dataset; onHome: () => void }) {
                 earth: s.earth, earthMins: EARTH_MINS, onEarth: (m) => set({ earth: m }),
                 siteB: s.b, sites, onSiteB: (i) => set({ b: i }),
               }} />
-            ) : view === 'team' ? <Team /> : view === 'method' ? <Method sites={sites} manifest={manifest} site={sites[s.a]} score={scoreA} /> : view === 'accuracy' ? <Accuracy /> : COMPANION}
+            ) : view === 'team' ? <Team /> : view === 'method' ? <Method sites={sites} manifest={manifest} site={sites[s.a]} score={scoreA} /> : view === 'accuracy' ? <Accuracy /> : view === 'delay' ? <DelayPlanner sites={sites} cache={cache} mast={s.mast} earth={s.earth} len={s.len} site={s.a} day={day} onOpen={(i, d) => { set({ a: i, day: Math.min(d, N_DAYS - s.len), scrub: firstLit(i, d * 24, Math.min(d * 24 + s.len * 24, manifest.n)) }); setView('globe'); window.scrollTo({ top: 0 }); }} /> : COMPANION}
           </div>
         </div>
       ) : view === 'globe' ? (
@@ -356,7 +360,7 @@ function Navigator({ ds, onHome }: { ds: Dataset; onHome: () => void }) {
   
         )
       )}
-      {view !== 'settings' && view !== 'ai' && view !== 'team' && view !== 'method' && view !== 'accuracy' && <div className="below">
+      {view !== 'settings' && view !== 'ai' && view !== 'team' && view !== 'method' && view !== 'accuracy' && view !== 'delay' && <div className="below">
       <ScenarioBar sc={{ site: sites[s.a], series: cache.get(s.a, s.mast, 0, s.earth), stats: sa.center, ranges: sa.ranges, score: scoreA, startIso: fmtDay(day), days: s.len, mastM: manifest.masts_m[s.mast], earthMinDeg: s.earth, startHour: start, endHour: end, t0: Date.parse(manifest.start_utc) / 1000, stepS: manifest.step_s }} />
       <Compare3 sites={sites} picks={pick3} scores={scores3} onPick={(slot, i) => setPick3((p) => p.map((v, k) => (k === slot ? i : v)))} onOpen={(i) => { pickSite(i); setView('orbit'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
       <MoonVsEarth stats={sa.center} mastM={manifest.masts_m[s.mast]} lat={sites[s.a].lat} />
