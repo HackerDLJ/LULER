@@ -6,6 +6,7 @@ All notable versions of LULER. Releases are tagged in git (`vX.Y.Z`).
 
 ## v7.25.1 · 2026-11-30
 - Added the Google Search Console verification file so LULER can appear in Google Search.
+- Added `robots.txt` and `sitemap.xml` (home page and LULER Rover).
 
 ## v7.25.0 · 2026-11-23
 LULER Rover, game-style touch controls:
