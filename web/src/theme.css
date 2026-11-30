@@ -865,3 +865,10 @@ body.ui-hide .app .stage .nm-chip{opacity:0;filter:blur(10px);pointer-events:non
 .app .scbar .scbar-mode button{all:unset;padding:7px 14px;border-radius:999px;font:500 13px var(--sans);color:#b9c7e2;cursor:pointer;background:transparent;border:0}
 .app .scbar .scbar-mode button.on{background:linear-gradient(180deg,#5b8ef0,#3a64c4)!important;color:#fff!important;border-color:transparent!important}
 .app .scbar .scbar-mode button:not(.on){background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+/* Best-dates heatmap: readout and fixed colour key */
+.hmap-read{margin:8px 0 0;min-height:20px;font-size:13.5px;color:#dfe8ff;font-variant-numeric:tabular-nums}
+.hmap-key{margin:10px 0 0 calc(150 / 900 * 100%);max-width:520px}
+.hmap-cap{display:block;font-size:12px;color:#93a5c9;margin-bottom:5px}
+.hmap-bar{height:10px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+.hmap-ticks{display:flex;justify-content:space-between;font-size:11.5px;color:#93a5c9;margin-top:4px;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.hmap-key{margin-left:0}}

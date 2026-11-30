@@ -66,6 +66,7 @@ const EARTH_MINS = [0, 2, 5];
 const METRICS: { id: HeatMetric; label: string; hint: string }[] = [
   { id: 'both', label: 'Sun and Earth together', hint: 'brighter is better' },
   { id: 'power', label: 'Sunlight for power', hint: 'brighter is better' },
+  { id: 'earth', label: 'Earth in view', hint: 'brighter is better' },
   { id: 'night', label: 'Shortest longest-night', hint: 'brighter is better (shorter darkness)' },
 ];
 
@@ -93,7 +94,7 @@ function readHash(nSites: number, nMasts: number): State {
     len,
     mast: clamp(num('k', 1), 0, nMasts - 1),
     earth: EARTH_MINS.includes(num('e', 0)) ? num('e', 0) : 0,
-    metric: m === 'power' || m === 'night' ? m : 'both',
+    metric: m === 'power' || m === 'night' || m === 'earth' ? m : 'both',
     scrub: Math.max(0, num('h', 0)),
   };
 }

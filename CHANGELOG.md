@@ -4,6 +4,14 @@ All notable versions of LULER. Releases are tagged in git (`vX.Y.Z`).
 
 > **Versions 1 to 6** were built before the project was under version control, so their source code was not saved separately. Each of them is preserved as the **actual compiled website from that milestone**, with its real build date, on the [`history`](../../tree/history) branch, tagged `v1.0.0` to `v6.0.0`. To run one: `git checkout v3.0.0 && python3 -m http.server 8080`. The source code for every feature is on `main` from v7.0.0 on, where every change is its own commit and every release its own tag.
 
+## v7.31.0 · 2026-11-30
+- Best-dates chart is easier to read:
+  - colours now use a fixed scale, so a colour always means the same number (before, they were stretched between whatever lowest and highest values were on screen)
+  - a labelled colour key, and a readout of the exact value under the pointer or finger
+  - a line for every month
+  - a new **Earth in view** measure next to Sun and Earth together, Sunlight and Longest night
+  - long site names are shortened instead of cut off
+
 ## v7.30.1 · 2026-11-30
 - Detail levels renamed: **General** (was Simple) and **Expert** (was Pro).
 

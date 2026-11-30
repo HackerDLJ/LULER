@@ -1,6 +1,6 @@
 import type { HourSeries } from './metrics';
 
-export type HeatMetric = 'both' | 'power' | 'night';
+export type HeatMetric = 'both' | 'power' | 'earth' | 'night';
 
 /** value[site][startDay]; NaN where the window would run past the end of the data. */
 export function heatValues(series: HourSeries[], lenDays: number, metric: HeatMetric, nDays: number): number[][] {
@@ -22,7 +22,7 @@ export function heatValues(series: HourSeries[], lenDays: number, metric: HeatMe
     }
     const pre = new Float64Array(n + 1);
     for (let i = 0; i < n; i++) {
-      const v = metric === 'both' ? (s.sunUp[i] && s.earthUp[i] ? 1 : 0) : s.sunFrac[i];
+      const v = metric === 'both' ? (s.sunUp[i] && s.earthUp[i] ? 1 : 0) : metric === 'earth' ? s.earthUp[i] : s.sunFrac[i];
       pre[i + 1] = pre[i] + v;
     }
     for (let d = 0; d + lenDays <= nDays; d++) {
