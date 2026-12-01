@@ -4,6 +4,9 @@ All notable versions of LULER. Releases are tagged in git (`vX.Y.Z`).
 
 > **Versions 1 to 6** were built before the project was under version control, so their source code was not saved separately. Each of them is preserved as the **actual compiled website from that milestone**, with its real build date, on the [`history`](../../tree/history) branch, tagged `v1.0.0` to `v6.0.0`. To run one: `git checkout v3.0.0 && python3 -m http.server 8080`. The source code for every feature is on `main` from v7.0.0 on, where every change is its own commit and every release its own tag.
 
+## v7.36.0 · 2026-12-01
+- **Intro names all 11 NASA data sources**: LRO LOLA terrain, PGDA 5 m polar DEMs, LROC colour (SVS Moon Kit), Moon Trek LRO WAC mosaic, NAIF SPICE DE440, JPL Horizons, the NSSDCA lunar hardware list, NASA 3D Resources, NASA EPIC, NASA DONKI and the NASA Image and Video Library.
+
 ## v7.35.0 · 2026-12-01
 - **Intro page lists LULER's five main features** as scrolling text, right after "LULER computes both…": 3D lunar terrain, sunlight analysis, Earth visibility, landing site comparison and mission recommendation. All five were already in the app; this only names them.
 
