@@ -38,3 +38,10 @@
 .i2-crew{padding:6vh 0 14vh;display:flex;flex-direction:column;align-items:center;gap:20px}
 .i2-crew .i2-metal{width:min(1100px,88vw);margin:0 auto}
 .i2-crew .curved-loop-jacket{width:100%;margin-top:8px}
+.i2-feats{padding-top:8vh;padding-bottom:8vh}
+.i2-feat{display:flex;gap:22px;align-items:baseline;border-top:1px solid #ffffff2a;padding:26px 0}
+.i2-feat-n{font:600 .85rem ui-monospace,Menlo,monospace;color:#7fb4ff;letter-spacing:.1em;min-width:2.2em}
+.i2-feats .i2-feat-t .scroll-reveal-text{font-size:clamp(1.6rem,3.6vw,2.6rem);font-weight:500}
+.i2-feats .i2-feat-d{color:#c5cfdf;margin-top:6px}.i2-feats .i2-feat-d .scroll-reveal-text{font-size:1.15rem;font-weight:400;color:#c5cfdf}
+.i2-feat>div{min-width:0}
+@media (max-width:560px){.i2-feat{gap:12px;padding:20px 0}.i2-feats .i2-feat-t .scroll-reveal-text{font-size:1.5rem;overflow-wrap:anywhere}.i2-feats .i2-feat-d .scroll-reveal-text{font-size:1rem}}

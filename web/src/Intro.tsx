@@ -32,6 +32,7 @@ export default function Intro({ onStart, sites, landings, list }: Props) {
       toColor="#7fb4ff" scale={1.1} />
   );
   const ac = { container: '.intro2' };
+  const narrow = typeof window !== 'undefined' && window.innerWidth <= 560;
   const gridRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = scroller.current; if (!el) return;
@@ -72,6 +73,18 @@ export default function Intro({ onStart, sites, landings, list }: Props) {
       </section>
       <section className="i2-sec">
         <AnimatedContent {...ac} distance={50} blur={8} duration={1}><div className="i2-vp">{vt("LULER computes both for any point on the Moon, every hour of 2027 and 2028, from NASA terrain, imagery and ephemerides.", 52)}</div></AnimatedContent>
+      </section>
+
+      <section className="i2-sec i2-feats">
+        <AnimatedContent {...ac} distance={30} blur={6}><p className="i2-eyebrow">WHAT LULER DOES</p></AnimatedContent>
+        {[['3D lunar terrain', 'NASA LOLA terrain in 3D, down to 5 m detail at the south pole.'],
+          ['Sunlight analysis', 'How much sunlight any spot gets, hour by hour, on any date.'],
+          ['Earth visibility', 'When Earth is above the horizon for a direct radio link.'],
+          ['Landing site comparison', 'Two sites side by side: slope, height, sunlight, Earth and night.'],
+          ['Mission recommendation', 'An open, rule-by-rule score and ranking that follows your stay length, solar array height and antenna limit.']].map(([t, d], k) => (
+          <AnimatedContent {...ac} key={t} distance={50} blur={8} duration={1}>
+            <div className="i2-feat"><span className="i2-feat-n">0{k + 1}</span><div><div className="i2-vp i2-feat-t">{vt(t, narrow ? 28 : 44)}</div><div className="i2-vp i2-feat-d">{vt(d, narrow ? 17 : 20)}</div></div></div>
+          </AnimatedContent>))}
       </section>
 
       <AnimatedContent {...ac} className="i2-sec i2-tabs" stagger={0.12} distance={60} tilt={25} blur={6} ease="power3.out" threshold={0.15}>
