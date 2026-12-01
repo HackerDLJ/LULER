@@ -1,4 +1,4 @@
-import { useEffect, useRef, Fragment } from 'react';
+import { useEffect, useRef } from 'react';
 import GridScan from './rb/GridScan.jsx';
 import CurvedLoop from './rb/CurvedLoop.jsx';
 import GradualBlur from './rb/GradualBlur.jsx';
@@ -103,16 +103,15 @@ export default function Intro({ onStart, sites, landings, list }: Props) {
           <div key={l} className="i2-stat"><b>{n}</b><span>{l}</span></div>))}
       </AnimatedContent>
 
-      <AnimatedContent {...ac} className="i2-sec i2-data" wipe="left" distance={0} duration={1.4}>
-        <p className="i2-eyebrow">BUILT ON 11 NASA DATA SOURCES</p>
-        <p className="i2-data-l">{['LRO LOLA terrain', 'PGDA 5 m polar DEMs', 'LROC colour (SVS Moon Kit)', 'Moon Trek LRO WAC mosaic', 'NAIF SPICE DE440', 'JPL Horizons', 'NSSDCA lunar hardware list', 'NASA 3D Resources', 'NASA EPIC', 'NASA DONKI', 'NASA Image and Video Library'].map((x, k) => <Fragment key={x}>{k ? ' · ' : ''}<span style={{ whiteSpace: 'nowrap' }}>{x}</span></Fragment>)}</p>
-      </AnimatedContent>
+      <section className="i2-sec i2-data">
+        <AnimatedContent {...ac} distance={50} blur={8} duration={1}><div className="i2-vp">{vt('Built entirely on NASA data, more than most.', narrow ? 30 : 46)}</div></AnimatedContent>
+      </section>
 
       <section className="i2-sec i2-end">
         <AnimatedContent {...ac} distance={50} blur={8} duration={1}><div className="i2-vp">{vt("Ready to choose a landing site?", 46)}</div></AnimatedContent>
         <AnimatedContent {...ac} distance={50} blur={8} duration={1}><div className="i2-vp">{vt("We could have made this an app, but it is more useful as a website.", 30)}</div></AnimatedContent>
         <AnimatedContent {...ac} distance={40} blur={6} delay={0.3}><GlassSurface width={320} height={66} borderRadius={33} distortionScale={-160} displace={0.6} backgroundOpacity={0.12} brightness={58} saturation={1.6} blueOffset={26} greenOffset={12} className="cta-glass"><button type="button" className="glass-btn" onClick={onStart}>Explore the Moon ▸</button></GlassSurface></AnimatedContent>
-        <AnimatedContent {...ac} distance={20} delay={0.5}><p className="intro-src">Data: 11 NASA sources, from LRO LOLA terrain and NAIF SPICE to JPL Horizons, NSSDCA and api.nasa.gov. Not an official NASA product.</p></AnimatedContent>
+        <AnimatedContent {...ac} distance={20} delay={0.5}><p className="intro-src">Data: NASA LRO LOLA terrain · LROC imagery (NASA SVS Moon Kit, Moon Trek) · NASA PGDA 5 m polar DEMs · NAIF SPICE DE440 · NASA 3D Resources. Not an official NASA product.</p></AnimatedContent>
       </section>
       <section className="i2-crew">
         <p className="i2-eyebrow">TEAM</p>
