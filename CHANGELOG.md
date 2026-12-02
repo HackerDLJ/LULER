@@ -4,6 +4,10 @@ All notable versions of LULER. Releases are tagged in git (`vX.Y.Z`).
 
 > **Versions 1 to 6** were built before the project was under version control, so their source code was not saved separately. Each of them is preserved as the **actual compiled website from that milestone**, with its real build date, on the [`history`](../../tree/history) branch, tagged `v1.0.0` to `v6.0.0`. To run one: `git checkout v3.0.0 && python3 -m http.server 8080`. The source code for every feature is on `main` from v7.0.0 on, where every change is its own commit and every release its own tag.
 
+## v7.38.0 · 2026-12-02
+- **Faster first load, especially on phones.** The intro now appears as soon as its own small script and the site list arrive, instead of waiting for every site's data. The main app is a separate download, and the sunlight and Earth data for all sites load quietly in the background while the intro is open, so "Explore the Moon" still opens straight away. Shared links still open the app directly.
+- Mobile Lighthouse (performance): 29 → 56. First paint 5.7 s → 2.3 s; first-screen download 6.4 MB → about 0.3 MB.
+
 ## v7.37.0 · 2026-12-01
 - **Intro: one bold line about the data** in place of the source list: "Built entirely on NASA data, more than most." The full source list stays on the How it works page.
 
