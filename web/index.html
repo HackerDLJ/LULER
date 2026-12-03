@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0e16" />
     <meta name="description" content="Compare lunar south pole landing sites and dates: when the Sun and Earth are above the real terrain horizon, for power and direct-to-Earth communication. Built from NASA data. Unofficial NASA Space Apps 2026 project." />
-    <title>LULER · Lunar Landing Site Navigator</title>
+    <title>LULER · Lunar Landing Site Navigator | Moon south pole landing sites</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -27,6 +27,7 @@
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
+      "alternateName": ["Lunar Landing Site Navigator", "LULER Moon", "LULER lunar landing"],
       "name": "LULER · Lunar Landing Site Navigator",
       "url": "https://luler.vercel.app/",
       "image": "https://luler.vercel.app/og-luler.jpg?v=2",
@@ -46,7 +47,11 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..800&display=swap" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><main style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#000;color:#c9d6ef;font:15px/1.5 system-ui,sans-serif;text-align:center;padding:24px">
+      <h1 style="margin:0;font-size:28px;letter-spacing:.3em;color:#fff">LULER</h1>
+      <p style="margin:0">Lunar Landing Site Navigator: compare Moon landing sites by sunlight, Earth contact and terrain, every hour of 2027 and 2028, from NASA data.</p>
+      <p style="margin:0;font-size:13px;color:#7f8ba3">By Team JATABELS (Luke Jebasundar D), NASA Space Apps Challenge 2026 · <a href="https://github.com/HackerDLJ/LULER" style="color:#7fb4ff">Source on GitHub</a> · <a href="/rover/" style="color:#7fb4ff">LULER Rover</a></p>
+    </main></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
