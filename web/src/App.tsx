@@ -31,8 +31,15 @@ export default function App() {
   useEffect(() => {
     if (direct) { fetchAll(); return; }
     fetch(BASE + 'manifest.json').then((r) => r.json()).then((m: Manifest) => setMeta({ sites: m.sites.length, landings: m.sites.filter((s) => s.year !== null).length })).catch((e) => setErr(String(e)));
-    // Fetch the heavy data once the intro has settled, so the first screen comes up fast.
-    return idle(fetchAll, 3500);
+    // Fetch the heavy data once the visitor starts using the intro (or after 15 s),
+    // so the first screen comes up fast and nobody downloads data they never use.
+    const evs = ['pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll'];
+    let stop = () => {};
+    const go = () => { off(); stop = idle(fetchAll, 300); };
+    const off = () => evs.forEach((e) => window.removeEventListener(e, go, true));
+    evs.forEach((e) => window.addEventListener(e, go, { capture: true, passive: true }));
+    const t = setTimeout(go, 15000);
+    return () => { off(); clearTimeout(t); stop(); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (started) fetchAll(); }, [started]); // eslint-disable-line react-hooks/exhaustive-deps
   const wait = <Preloader key="wait" done={false} />;
