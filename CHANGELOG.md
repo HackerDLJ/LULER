@@ -4,6 +4,10 @@ All notable versions of LULER. Releases are tagged in git (`vX.Y.Z`).
 
 > **Versions 1 to 6** were built before the project was under version control, so their source code was not saved separately. Each of them is preserved as the **actual compiled website from that milestone**, with its real build date, on the [`history`](../../tree/history) branch, tagged `v1.0.0` to `v6.0.0`. To run one: `git checkout v3.0.0 && python3 -m http.server 8080`. The source code for every feature is on `main` from v7.0.0 on, where every change is its own commit and every release its own tag.
 
+## v7.39.0 · 2026-12-04
+- **Saturn V in the Spacecraft catalogue now uses NASA's own model** (NASA 3D Resources, by NASA/Michael D. Carbajal), the same model as the launch simulation. The Sketchfab Saturn V has been removed.
+- **"Apollo stack ▸ disassemble" is rebuilt from the real NASA Saturn V**, cut into its stages (S-IC, S-II, S-IVB, the four adapter panels, Command and Service Module, launch escape tower) plus the NASA Apollo Lunar Module. Each part is labelled as it comes apart. On wide screens the stack lies on its side so every stage fits; on phones it stays upright.
+
 ## v7.38.4 · 2026-12-04
 - **Credits:** the rover's main menu now shows "Built on the REGOLITH engine by winch (MIT licence)". The credits strip now also lists the four Sketchfab spacecraft models with their authors and licences (Vikram by akareactor, Chandrayaan-2 by tashtego, SLS Block 1 by Clarence365, all CC-BY 4.0; Saturn V by Stanley Creative, CC-BY-ND 4.0, unmodified).
 

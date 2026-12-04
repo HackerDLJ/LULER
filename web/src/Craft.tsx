@@ -5,28 +5,39 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import type { Site } from './data';
 import { decodeB64 } from './data';
 import { FACTS } from './events';
 import ModelViewer from './rb/ModelViewer.jsx';
 // .glb models shown in the React Bits ModelViewer; the Lunar Module, LRO, Orion (STL) and the Apollo stack keep the custom viewer
-const MV = new Set<string>(['llcd', 'vikram', 'chandrayaan2', 'sls', 'saturnv_full']);
+const MV = new Set<string>(['llcd', 'vikram', 'chandrayaan2', 'sls', 'saturnv']);
 
 interface Props { site: Site; base: string; chrome?: ReactNode }
-type Which = 'lm' | 'lro' | 'llcd' | 'orion' | 'stack' | 'vikram' | 'chandrayaan2' | 'sls' | 'saturnv_full';
+type Which = 'lm' | 'lro' | 'llcd' | 'orion' | 'stack' | 'vikram' | 'chandrayaan2' | 'sls' | 'saturnv';
 const MODEL: Record<string, { title: string; credit: string; text: string }> = {
   lm: { title: 'Apollo Lunar Module', credit: 'NASA 3D Resources: Apollo Lunar Module', text: 'The two-stage lander flown on every Apollo landing. The gold descent stage stayed on the Moon; the ascent stage carried the two astronauts back to orbit.' },
   lro: { title: 'Lunar Reconnaissance Orbiter', credit: 'NASA 3D Resources: Lunar Reconnaissance Orbiter', text: 'In lunar orbit since 2009. Its LOLA laser altimeter measured the terrain and its cameras took the imagery that this whole application is built on.' },
 };
 
-MODEL.stack = { title: 'Apollo stack: how the spacecraft comes apart', credit: 'Built from NASA Apollo Program drawings, with the NASA Apollo Lunar Module model', text: 'Saturn V (S-IC first stage, S-II second stage, S-IVB third stage and instrument ring) lifts the stack. The S-IVB sends it to the Moon, then the four adapter panels fold open and the Lunar Module is pulled out. The Service Module and Command Module fly on together to orbit the Moon. Slide to take it apart, stage by stage. Drag to rotate.' };
+MODEL.stack = { title: 'Apollo stack: how the spacecraft comes apart', credit: 'NASA 3D Resources: Saturn V (NASA/Michael D. Carbajal) and Apollo Lunar Module', text: 'The real NASA Saturn V model, cut into its stages: the S-IC first stage, S-II second stage and S-IVB third stage lift the stack. The S-IVB sends it to the Moon, then the four adapter panels fold open and the Lunar Module is pulled out. The Command and Service Module flies on to orbit the Moon, and the escape tower is dropped soon after launch. Slide to take it apart, stage by stage. Drag to rotate.' };
 MODEL.llcd = { title: 'Lunar Laser Communications Demonstration (LLCD)', credit: 'NASA 3D Resources: LLCD', text: 'Flown on the LADEE orbiter in 2013, LLCD sent data between the Moon and Earth with laser light instead of radio. It reached 622 megabits per second down and 20 megabits per second up, the first laser link beyond Earth orbit. Optical links like this are why future lunar bases could stream high-definition video home.' };
 MODEL.orion = { title: 'Orion crew capsule', credit: 'NASA 3D Resources: Orion Capsule', text: 'The capsule that carries Artemis astronauts to lunar orbit and back. It rides on top of the SLS rocket with a service module for power and propulsion, and returns to Earth at about 40,000 km/h under a heat shield. It does not land on the Moon: a separate lander takes the crew down to the surface.' };
 MODEL.vikram = { title: 'Chandrayaan-3 Vikram lander (ISRO)', credit: '"ISRO Chandrayyan-3 Mission Lander Module Vikram" by akareactor, CC-BY 4.0 (Sketchfab)', text: 'India\'s Vikram touched down near the lunar south pole on 23 August 2023, the first landing that close to the pole. The site, named Shiv Shakti point, is one of the sites in LULER.' };
 MODEL.chandrayaan2 = { title: 'Chandrayaan-2 (ISRO)', credit: '"Chandrayaan-2 in flight configuration" by tashtego, CC-BY 4.0 (Sketchfab)', text: 'Orbiter, lander and rover launched together in 2019. The lander was lost during descent, but the orbiter still maps the Moon from orbit today.' };
 MODEL.sls = { title: 'Space Launch System Block 1 (NASA)', credit: '"NASA SLS Block 1 Crew V4" by Clarence365, CC-BY 4.0 (Sketchfab)', text: 'NASA\'s Moon rocket for Artemis. It flew Artemis I in November 2022 and carries Orion and its crew toward the Moon.' };
-MODEL.saturnv_full = { title: 'Saturn V (NASA)', credit: '"Saturn V - NASA" by Stanley Creative, CC-BY-ND 4.0 (Sketchfab), unmodified', text: 'The rocket that launched every Apollo Moon landing, 110.6 m tall. It is still one of the most powerful rockets ever flown.' };
-const SKETCHFAB = new Set(['vikram', 'chandrayaan2', 'sls', 'saturnv_full']);
+MODEL.saturnv = { title: 'Saturn V (NASA)', credit: 'NASA 3D Resources: Saturn V (NASA/Michael D. Carbajal)', text: 'The rocket that launched every Apollo Moon landing, 110.6 m tall. It is still one of the most powerful rockets ever flown.' };
+const SKETCHFAB = new Set(['vikram', 'chandrayaan2', 'sls']);
+/** The Saturn V that launched each Apollo landing (NASA SP-4206 Appendix C; NASA Apollo/Saturn flight summary). All from Kennedy Launch Complex 39A. */
+const LAUNCH: Record<string, string> = {
+  'apollo-11': 'Saturn V SA-506, 16 July 1969',
+  'apollo-12': 'Saturn V SA-507, 14 November 1969',
+  'apollo-14': 'Saturn V SA-509, 31 January 1971',
+  'apollo-15': 'Saturn V SA-510, 26 July 1971',
+  'apollo-16': 'Saturn V SA-511, 16 April 1972',
+  'apollo-17': 'Saturn V SA-512, 7 December 1972',
+};
+
 export async function loadGlb(url: string): Promise<THREE.Group> {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`model missing (${r.status})`);
@@ -77,36 +88,57 @@ export default function Craft({ site, base, chrome }: Props) {
     controls.maxDistance = 30;
     let live = true;
     let stackUpdate: ((u: number) => void) | null = null;
+    let labelR: CSS2DRenderer | null = null;
     if (which === 'stack') {
+      // The real NASA Saturn V (NASA 3D Resources), cut into its stages by height, plus the NASA Apollo Lunar Module
       const grp = new THREE.Group(); scene.add(grp);
-      const mat = (c: number, m = 0.15, r = 0.55) => new THREE.MeshStandardMaterial({ color: c, metalness: m, roughness: r, side: THREE.DoubleSide });
+      const wide = w() > h() * 1.1; if (wide) grp.rotation.z = -Math.PI / 2; // lie it down on wide screens, nose to the right
       const parts: { o: THREE.Object3D; y0: number; k: number }[] = [];
-      const add = (o: THREE.Object3D, y: number, k: number) => { o.position.y = y; grp.add(o); parts.push({ o, y0: y, k }); };
-      const cyl = (rt: number, rb: number, h: number, c: number, seg = 48) => new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat(c));
-      const G = (...ch: THREE.Object3D[]) => { const g = new THREE.Group(); ch.forEach((c) => g.add(c)); return g; };
-      const at = (m: THREE.Object3D, x: number, y: number, z: number) => { m.position.set(x, y, z); return m; };
-      { const g = G(at(cyl(1, 1, 5, 0xf4f4f2), 0, 2.5, 0), at(cyl(1.01, 1.01, 0.9, 0x141414), 0, 1.2, 0), at(cyl(1.01, 1.01, 0.9, 0x141414), 0, 3.8, 0));
-        for (let i = 0; i < 4; i++) { const a = (i * Math.PI) / 2 + Math.PI / 4; const f = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.5, 0.06), mat(0x202020)); f.position.set(Math.cos(a) * 1.35, 0.75, Math.sin(a) * 1.35); f.rotation.y = -a; g.add(f); }
-        for (let i = 0; i < 5; i++) { const a = (i * Math.PI) / 2; const r = i < 4 ? 0.55 : 0; g.add(at(cyl(0.13, 0.3, 0.55, 0x5b6068, 20), Math.cos(a) * r, -0.25, Math.sin(a) * r)); }
-        add(g, 0, 0); }
-      add(G(at(cyl(1, 1, 3.6, 0xf4f4f2), 0, 1.8, 0), at(cyl(1.01, 1.01, 0.6, 0x141414), 0, 0.5, 0), at(cyl(0.12, 0.34, 0.5, 0x5b6068, 20), 0, -0.25, 0)), 5.1, 1);
-      add(G(at(cyl(1, 1, 2, 0xf4f4f2), 0, 1, 0), at(cyl(0.1, 0.32, 0.5, 0x5b6068, 20), 0, -0.25, 0)), 8.7, 2);
-      add(at(cyl(1, 1, 0.3, 0x2a2a2a), 0, 0.15, 0), 10.7, 3);
-      const panels: { piv: THREE.Group; a: number }[] = [];
-      { const sla = new THREE.Group();
-        for (let i = 0; i < 4; i++) { const a0 = (i * Math.PI) / 2, am = a0 + Math.PI / 4;
-          const m = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 1, 1.5, 16, 1, true, a0, Math.PI / 2), mat(0xe6e5e0, 0.1, 0.6)); m.position.y = 0.75;
-          const piv = new THREE.Group(); piv.position.set(Math.sin(am) * 0.95, 0, Math.cos(am) * 0.95); m.position.x = -piv.position.x; m.position.z = -piv.position.z; piv.add(m); sla.add(piv); panels.push({ piv, a: am }); }
-        add(sla, 11, 4); }
-      const lmHold = new THREE.Group(); add(lmHold, 11.15, 5.2);
-      loadGlb(`${base}lm.glb.json`).then((m) => { if (!live) return; const b = new THREE.Box3().setFromObject(m); const sz = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()); const k = 1.25 / Math.max(sz.x, sz.y, sz.z); m.scale.setScalar(k); m.position.set(-c.x * k, -c.y * k + 0.65, -c.z * k); lmHold.add(m); }).catch(() => {});
-      add(G(at(cyl(0.6, 0.6, 1.4, 0xcfd3d8), 0, 0.7, 0), at(cyl(0.16, 0.42, 0.65, 0x3a3f46, 24), 0, -0.3, 0)), 12.5, 6.2);
-      add(at(cyl(0.15, 0.6, 0.95, 0xd9d5cf, 40), 0, 0.475, 0), 13.9, 7.2);
-      add(G(at(cyl(0.05, 0.05, 1.3, 0xe8e8e8, 10), 0, 0.65, 0), at(cyl(0.2, 0.2, 0.7, 0xf0f0ee, 20), 0, 0.35, 0), at(new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.6, 20), mat(0xc83a2e)), 0, 1.0, 0)), 14.85, 8.4);
-      stackUpdate = (u) => { for (const p of parts) p.o.position.y = p.y0 + p.k * u * 1.15; for (const pn of panels) { const t = new THREE.Vector3(Math.cos(pn.a), 0, -Math.sin(pn.a)); pn.piv.quaternion.setFromAxisAngle(t, Math.min(1, u * 2.2) * 1.9); } };
-      setState(''); cam.position.set(15, 12, 28); controls.target.set(0, 11, 0); controls.minDistance = 6; controls.maxDistance = 90; cam.far = 600; cam.updateProjectionMatrix();
+      const lbl = new CSS2DRenderer(); lbl.setSize(w(), h()); lbl.domElement.className = 'stk-lbls'; el.appendChild(lbl.domElement); labelR = lbl;
+      const tags: HTMLDivElement[] = [];
+      const tag = (o: THREE.Object3D, text: string, y: number, below = false) => { const d = document.createElement('div'); d.className = wide ? 'stk-lbl h' : 'stk-lbl'; d.textContent = text; const c = new CSS2DObject(d); c.position.set(wide ? (below ? 0.85 : -0.85) : 1.15, y, 0); if (wide) c.center.set(0.5, below ? 0 : 1); else c.center.set(0, 0.5); o.add(c); tags.push(d); };
+      const mk = (y: number, k: number, name: string, ly: number, below = false) => { const pv = new THREE.Group(); pv.position.y = y; const inner = new THREE.Group(); inner.position.y = -y; pv.add(inner); grp.add(pv); parts.push({ o: pv, y0: y, k }); tag(pv, name, ly - y, below); return inner; };
+      const sicI = mk(0, 0, 'S-IC first stage', 2.4), siiI = mk(4.8, 1, 'S-II second stage', 6.6), sivI = mk(8.4, 2, 'S-IVB third stage', 9.3), csmI = mk(11.0, 5.4, 'Command & Service Module', 11.5, true), lesI = mk(12.02, 6.6, 'Launch escape tower', 12.45);
+      const sla = new THREE.Group(); grp.add(sla); parts.push({ o: sla, y0: 0, k: 3 }); tag(sla, 'Adapter panels (SLA)', 10.6, true);
+      const panels: { piv: THREE.Group; inner: THREE.Group; phi: number }[] = [];
+      for (let i = 0; i < 4; i++) { const phi = i * Math.PI / 2 + Math.PI / 4; const piv = new THREE.Group(); piv.position.set(Math.cos(phi) * 0.46, 10.2, Math.sin(phi) * 0.46); const inner = new THREE.Group(); inner.position.set(-Math.cos(phi) * 0.46, -10.2, -Math.sin(phi) * 0.46); piv.add(inner); sla.add(piv); panels.push({ piv, inner, phi }); }
+      const lmHold = new THREE.Group(); lmHold.position.y = 10.6; grp.add(lmHold); parts.push({ o: lmHold, y0: 10.6, k: 4.2 }); tag(lmHold, 'Apollo Lunar Module', 0);
+      loadGlb(`${base}lm.glb.json`).then((m) => { if (!live) return; const b = new THREE.Box3().setFromObject(m); const sz = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()); const k = 0.72 / Math.max(sz.x, sz.y, sz.z); m.scale.setScalar(k); m.position.set(-c.x * k, -c.y * k, -c.z * k); lmHold.add(m); }).catch(() => {});
+      const CUT: [THREE.Group, number, number][] = [[sicI, -9, 4.8], [siiI, 4.8, 8.4], [sivI, 8.4, 10.2], [csmI, 11.0, 12.02], [lesI, 12.02, 99]];
+      new GLTFLoader().load(`${base}saturnv.glb`, (gl) => {
+        if (!live) return;
+        gl.scene.updateMatrixWorld(true);
+        gl.scene.traverse((o: any) => {
+          if (!o.isMesh) return;
+          const g = o.geometry.clone().applyMatrix4(o.matrixWorld); g.translate(-0.018, 0, -0.74);
+          const p = g.attributes.position; const idx = g.index ? Array.from(g.index.array as ArrayLike<number>) : [...Array(p.count).keys()];
+          const groups = g.groups.length ? g.groups : [{ start: 0, count: idx.length, materialIndex: 0 }];
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          mats.forEach((m: any) => { m.side = THREE.DoubleSide; if (m.map) m.map.anisotropy = 8; });
+          const buckets = new Map<THREE.Group, number[][]>();
+          const put = (grp2: THREE.Group, mi: number, a: number, b: number, c: number) => { if (!buckets.has(grp2)) buckets.set(grp2, mats.map(() => [])); buckets.get(grp2)![mi].push(a, b, c); };
+          for (const gr of groups) for (let k = gr.start; k < gr.start + gr.count; k += 3) {
+            const a = idx[k], b = idx[k + 1], c = idx[k + 2];
+            const cx = (p.getX(a) + p.getX(b) + p.getX(c)) / 3, cy = (p.getY(a) + p.getY(b) + p.getY(c)) / 3, cz = (p.getZ(a) + p.getZ(b) + p.getZ(c)) / 3;
+            const mi = gr.materialIndex ?? 0;
+            if (cy >= 10.2 && cy < 11.0) { const q = Math.floor(((Math.atan2(cz, cx) + 2 * Math.PI) % (2 * Math.PI)) / (Math.PI / 2)); put(panels[q].inner, mi, a, b, c); continue; }
+            const hit = CUT.find(([, lo, hi]) => cy >= lo && cy < hi); if (hit) put(hit[0], mi, a, b, c);
+          }
+          buckets.forEach((lists, grp2) => lists.forEach((l, mi) => { if (!l.length) return; const ng = new THREE.BufferGeometry(); for (const k of Object.keys(g.attributes)) ng.setAttribute(k, g.attributes[k]); ng.setIndex(l); ng.computeBoundingSphere(); grp2.add(new THREE.Mesh(ng, mats[mi])); }));
+        });
+        setState('');
+      }, undefined, () => live && setState('Could not load the NASA Saturn V model'));
+      stackUpdate = (u) => {
+        for (const pt of parts) pt.o.position.y = pt.y0 + pt.k * u * (wide ? 1 : 0.8);
+        const open = Math.min(1, u * 2.2) * 1.3;
+        for (const pn of panels) pn.piv.quaternion.setFromAxisAngle(new THREE.Vector3(Math.sin(pn.phi), 0, -Math.cos(pn.phi)), open);
+        const op = String(Math.max(0, Math.min(1, (u - 0.2) / 0.25)));
+        for (const d of tags) d.style.opacity = op;
+      };
+      if (wide) { cam.position.set(8.5, 1.5, 24); controls.target.set(8.5, -3.4, 0); controls.autoRotate = false; } else { cam.position.set(13, 8, 28); controls.target.set(0, 6.6, 0); } controls.minDistance = 4; controls.maxDistance = 60; cam.far = 600; cam.updateProjectionMatrix();
+      setState('Loading NASA Saturn V…');
     }
-    setState('Loading NASA 3D model…');
+    if (which !== 'stack') setState('Loading NASA 3D model…');
     const mp = MV.has(which) ? new Promise<THREE.Object3D>(() => { setState(''); }) : which === 'stack' ? new Promise<THREE.Object3D>(() => {}) : which === 'llcd' || SKETCHFAB.has(which) ? new Promise<THREE.Object3D>((res, rej) => new GLTFLoader().load(`${base}${which}.glb`, (g) => res(g.scene), undefined, rej)) : which === 'orion' ? new Promise<THREE.Object3D>((res, rej) => new STLLoader().load(`${base}orion.stl`, (geo) => { geo.computeVertexNormals(); res(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xd9dde6, metalness: 0.45, roughness: 0.4 }))); }, undefined, rej)) : loadGlb(`${base}${which}.glb.json`);
     mp.then((m) => {
       if (!live) return;
@@ -120,18 +152,18 @@ export default function Craft({ site, base, chrome }: Props) {
     }).catch((e) => live && setState(String(e)));
     let raf = 0;
     let ec = 0;
-    const loop = () => { raf = requestAnimationFrame(loop); if (stackUpdate) { ec += (expT.current - ec) * 0.06; stackUpdate(ec); } controls.update(); renderer.render(scene, cam); };
+    const loop = () => { raf = requestAnimationFrame(loop); if (stackUpdate) { ec += (expT.current - ec) * 0.06; stackUpdate(ec); } controls.update(); renderer.render(scene, cam); if (labelR) labelR.render(scene, cam); };
     loop();
-    const ro = new ResizeObserver(() => { renderer.setSize(w(), h()); cam.aspect = w() / h(); cam.updateProjectionMatrix(); });
+    const ro = new ResizeObserver(() => { renderer.setSize(w(), h()); labelR?.setSize(w(), h()); cam.aspect = w() / h(); cam.updateProjectionMatrix(); });
     ro.observe(el);
-    return () => { live = false; cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); renderer.dispose(); if (renderer.domElement.parentNode === el) el.removeChild(renderer.domElement); };
+    return () => { live = false; cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); renderer.dispose(); if (renderer.domElement.parentNode === el) el.removeChild(renderer.domElement); if (labelR && labelR.domElement.parentNode === el) el.removeChild(labelR.domElement); };
   }, [which, base]);
 
   const f = FACTS[site.id];
   return (
     <div className="stage">
       <div ref={host} className="gl" />
-      {MV.has(which) && <div className="craft-mv"><ModelViewer key={which} url={`${base}${which}.glb`} width="100%" height="100%" environment="studio" environmentIntensity={0.9} exposure={1.1} autoRotate autoRotateSpeed={0.35} fit={which === 'sls' || which === 'saturnv_full' ? 0.92 : 0.78} minZoom={0.6} maxZoom={4} hoverTilt={0.12} float={0.25} shadow={false} tilt={which === 'sls' || which === 'saturnv_full' ? 4 : 12} /></div>}
+      {MV.has(which) && <div className="craft-mv"><ModelViewer key={which} url={`${base}${which}.glb`} width="100%" height="100%" environment="studio" environmentIntensity={0.9} exposure={1.1} autoRotate autoRotateSpeed={0.35} fit={which === 'sls' || which === 'saturnv' ? 0.92 : 0.78} minZoom={0.6} maxZoom={4} hoverTilt={0.12} float={0.25} shadow={false} tilt={which === 'sls' || which === 'saturnv' ? 4 : 12} /></div>}
       {chrome}
       {state && <p className="stage-msg">{state}</p>}
       <div className="hud-bottom">
@@ -142,7 +174,7 @@ export default function Craft({ site, base, chrome }: Props) {
             <button type="button" className={which === 'llcd' ? 'on' : ''} onClick={() => setWhich('llcd')}>LLCD laser comms</button>
             <button type="button" className={which === 'orion' ? 'on' : ''} onClick={() => setWhich('orion')}>Orion capsule</button>
             <button type="button" className={which === 'stack' ? 'on' : ''} onClick={() => setWhich('stack')}>Apollo stack ▸ disassemble</button>
-            <button type="button" className={which === 'saturnv_full' ? 'on' : ''} onClick={() => setWhich('saturnv_full')}>Saturn V</button>
+            <button type="button" className={which === 'saturnv' ? 'on' : ''} onClick={() => setWhich('saturnv')}>Saturn V</button>
             <button type="button" className={which === 'sls' ? 'on' : ''} onClick={() => setWhich('sls')}>SLS (Artemis)</button>
             <button type="button" className={which === 'vikram' ? 'on' : ''} onClick={() => setWhich('vikram')}>Chandrayaan-3 Vikram</button>
             <button type="button" className={which === 'chandrayaan2' ? 'on' : ''} onClick={() => setWhich('chandrayaan2')}>Chandrayaan-2</button>
@@ -151,6 +183,7 @@ export default function Craft({ site, base, chrome }: Props) {
           <h2>{which === 'lm' && f && hasLm ? f.craft : MODEL[which].title}</h2>
           <p className="meta">3D model: {MODEL[which].credit} · drag to rotate · {MV.has(which) ? 'pinch or ⌘/Ctrl + scroll to zoom · double-click to reset' : 'scroll to zoom'}</p>
           <p className="stat"><span>{MODEL[which].text}</span></p>
+          {(which === 'saturnv' || which === 'stack') && LAUNCH[site.id] && <p className="stat"><span><b>{site.name}</b> launched on {LAUNCH[site.id]}, from Kennedy Space Center Launch Complex 39A. This NASA model shows the same rocket.</span></p>}
           {f && (
             <div className="facts">
               <p><b>{site.name}</b> · {f.craft}</p>

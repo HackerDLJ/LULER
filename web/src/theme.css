@@ -878,3 +878,8 @@ body.ui-hide .app .stage .nm-chip{opacity:0;filter:blur(10px);pointer-events:non
 .dl-tbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.dl-tbar h2{margin:0}
 .dl-acts{display:flex;gap:8px;flex-wrap:wrap}.dl-acts .doc-btn{margin-top:0}
 .dl-t td:last-child{min-width:240px;color:#c3d0ea}
+.stk-lbls{position:absolute;inset:0;pointer-events:none;z-index:2}
+.stk-lbl{font:600 11.5px/1.2 -apple-system,"Google Sans Flex",system-ui,sans-serif;color:#e8eefb;padding:4px 10px;border-radius:999px;background:rgba(12,18,32,.62);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;transition:opacity .2s}
+.stk-lbl::before{content:"";display:inline-block;width:14px;height:1px;background:rgba(232,238,251,.6);vertical-align:middle;margin:0 8px 0 -4px}
+@media (max-width:560px){.stk-lbl{font-size:10px;padding:3px 8px}}
+.stk-lbls .stk-lbl.h::before{display:none}
