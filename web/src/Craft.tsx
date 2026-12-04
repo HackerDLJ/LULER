@@ -24,7 +24,16 @@ MODEL.stack = { title: 'Apollo stack: how the spacecraft comes apart', credit: '
 MODEL.llcd = { title: 'Lunar Laser Communications Demonstration (LLCD)', credit: 'NASA 3D Resources: LLCD', text: 'Flown on the LADEE orbiter in 2013, LLCD sent data between the Moon and Earth with laser light instead of radio. It reached 622 megabits per second down and 20 megabits per second up, the first laser link beyond Earth orbit. Optical links like this are why future lunar bases could stream high-definition video home.' };
 MODEL.orion = { title: 'Orion crew capsule', credit: 'NASA 3D Resources: Orion Capsule', text: 'The capsule that carries Artemis astronauts to lunar orbit and back. It rides on top of the SLS rocket with a service module for power and propulsion, and returns to Earth at about 40,000 km/h under a heat shield. It does not land on the Moon: a separate lander takes the crew down to the surface.' };
 MODEL.vikram = { title: 'Chandrayaan-3 Vikram lander (ISRO)', credit: '"ISRO Chandrayyan-3 Mission Lander Module Vikram" by akareactor, CC-BY 4.0 (Sketchfab)', text: 'India\'s Vikram touched down near the lunar south pole on 23 August 2023, the first landing that close to the pole. The site, named Shiv Shakti point, is one of the sites in LULER.' };
-MODEL.chandrayaan2 = { title: 'Chandrayaan-2 (ISRO)', credit: '"Chandrayaan-2 in flight configuration" by tashtego, CC-BY 4.0 (Sketchfab)', text: 'Orbiter, lander and rover launched together in 2019. The lander was lost during descent, but the orbiter still maps the Moon from orbit today.' };
+MODEL.chandrayaan2 = { title: 'Chandrayaan-2 (ISRO)', credit: '"Chandrayaan-2 in flight configuration" by tashtego, CC-BY 4.0 (Sketchfab)', text: 'India\'s orbiter, lander and rover, launched together. The Vikram lander was lost during descent, but the orbiter kept working and mapping the Moon from a 100 km polar orbit.' };
+const FACTS_C2 = { rows: [
+  ['Launch', '22 July 2019, GSLV Mk III, Sriharikota'],
+  ['Masses', 'Orbiter 2,379 kg · Vikram lander 1,471 kg · Pragyan rover 27 kg'],
+  ['Moon orbit', 'Entered 20 August 2019; 100 km circular polar orbit'],
+  ['Landing attempt', '7 September 2019: descent normal until about 2.1 km up, then contact lost. NASA LRO images showed a hard landing.'],
+  ['Orbiter life', 'Built for 1 year; ISRO reports almost 7 years of operation'],
+  ['8 instruments', 'TMC-2 (5 m terrain models), OHRC (0.32 m camera), DFSAR (radar for ice in shadowed craters), IIRS (water and minerals), CLASS (elements), XSM (solar X-rays), CHACE-2 (thin atmosphere), DFRS (ionosphere)'],
+  ['Found', 'Argon-40 in the thin lunar atmosphere, first measured from a polar orbit (CHACE-2) · a 1,416 m long fault scarp between Dorsa Geike and Dorsa Mawson (TMC-2) · nine small B-class solar flares at solar minimum (XSM) · first fully-polarimetric radar of permanently shadowed regions (DFSAR)'],
+], src: [['ISRO: Chandrayaan-2 science', 'https://www.isro.gov.in/Chandrayaan2_science.html'], ['eoPortal: Chandrayaan-2', 'https://www.eoportal.org/satellite-missions/chandrayaan-2']] };
 MODEL.sls = { title: 'Space Launch System Block 1 (NASA)', credit: 'NASA 3D Resources: Space Launch System (SLS) Block 1, printable model (NASA Science), coloured by LULER', text: 'NASA\'s Moon rocket for Artemis. It flew Artemis I in November 2022 and carries Orion and its crew toward the Moon.' };
 MODEL.saturnv = { title: 'Saturn V (NASA)', credit: 'NASA 3D Resources: Saturn V (NASA/Michael D. Carbajal)', text: 'The rocket that launched every Apollo Moon landing, 110.6 m tall. It is still one of the most powerful rockets ever flown.' };
 const SKETCHFAB = new Set(['vikram', 'chandrayaan2']);
@@ -197,6 +206,10 @@ export default function Craft({ site, base, chrome }: Props) {
             <p className="muted">A real rock brought back from this landing site, rebuilt in 3D by NASA's Astromaterials 3D project from many high-resolution photos.</p>
           </>) : <p className="stat"><span>{MODEL[which].text}</span></p>}
           {(which === 'saturnv' || which === 'stack') && LAUNCH[site.id] && <p className="stat"><span><b>{site.name}</b> launched on {LAUNCH[site.id]}, from Kennedy Space Center Launch Complex 39A. This NASA model shows the same rocket.</span></p>}
+          {which === 'chandrayaan2' && (<div className="facts c2">
+            {FACTS_C2.rows.map(([k, v]) => <p key={k}><b>{k}</b> · {v}</p>)}
+            <p className="muted">Sources: {FACTS_C2.src.map(([t, u], i) => <span key={u}>{i ? ' · ' : ''}<a href={u} target="_blank" rel="noopener noreferrer">{t} ↗</a></span>)}</p>
+          </div>)}
           {f && (
             <div className="facts">
               <p><b>{site.name}</b> · {f.craft}</p>

@@ -4,6 +4,9 @@ All notable versions of LULER. Releases are tagged in git (`vX.Y.Z`).
 
 > **Versions 1 to 6** were built before the project was under version control, so their source code was not saved separately. Each of them is preserved as the **actual compiled website from that milestone**, with its real build date, on the [`history`](../../tree/history) branch, tagged `v1.0.0` to `v6.0.0`. To run one: `git checkout v3.0.0 && python3 -m http.server 8080`. The source code for every feature is on `main` from v7.0.0 on, where every change is its own commit and every release its own tag.
 
+## v7.42.0 · 2026-12-04
+- **Chandrayaan-2 key facts** in the Spacecraft catalogue: launch, masses, lunar orbit, the 7 September 2019 landing attempt, the orbiter's eight instruments and its main findings (argon-40 in the thin lunar atmosphere, a 1,416 m fault scarp, solar flares at solar minimum, the first fully-polarimetric radar of permanently shadowed regions), with links to ISRO and eoPortal.
+
 ## v7.41.0 · 2026-12-04
 - **Moon rocks from here:** at every Apollo landing site, the Spacecraft catalogue now shows the real rocks brought back from that site as 3D models: 20 lunar samples scanned by NASA's Astromaterials 3D project (Apollo 11: 3, Apollo 12: 2, Apollo 14: 3, Apollo 15: 2, Apollo 16: 4, Apollo 17: 6). Each shows its rock type, where it was picked up, NASA's short story of the rock and a link to its NASA page. Models are simplified and compressed (about 1.4 MB each) and load only when opened.
 
