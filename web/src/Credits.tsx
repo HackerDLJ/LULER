@@ -11,6 +11,7 @@ export const CREDITS = [
   { node: W('REGOLITH', 'rover simulation · MIT'), title: 'REGOLITH by winch (MIT licence)', href: 'https://github.com/winchxyz/moon-rover', hoverColor: '#6fa8ff' },
   { node: W('Vikram lander', 'akareactor · CC-BY'), title: '"ISRO Chandrayyan-3 Mission Lander Module Vikram" by akareactor (CC-BY 4.0, Sketchfab)', href: 'https://sketchfab.com/search?type=models&q=ISRO%20Chandrayyan-3%20Mission%20Lander%20Module%20Vikram', hoverColor: '#6fa8ff' },
   { node: W('Chandrayaan-2', 'tashtego · CC-BY'), title: '"Chandrayaan-2 in flight configuration" by tashtego (CC-BY 4.0, Sketchfab)', href: 'https://sketchfab.com/search?type=models&q=Chandrayaan-2%20in%20flight%20configuration', hoverColor: '#6fa8ff' },
+  { node: W('Astromaterials 3D', 'Apollo Moon rock scans'), title: 'NASA Astromaterials 3D, Apollo Lunar Collection (public domain)', href: 'https://ares.jsc.nasa.gov/astromaterials3d/apollo-lunar.htm', hoverColor: '#6fa8ff' },
   { node: W('Moon Terrain', 'regolith texture · CC-BY'), title: 'Moon Terrain by abhayexe (CC-BY 4.0, Sketchfab)', href: 'https://sketchfab.com/abhayexe', hoverColor: '#6fa8ff' },
   { node: W('NASA 3D', 'Saturn V · LM · LRO models'), title: 'NASA 3D Resources', href: 'https://science.nasa.gov/3d-resources/', hoverColor: '#6fa8ff' },
   { node: W('Cesium', 'Moon Terrain'), title: 'Cesium Moon Terrain', href: 'https://cesium.com/platform/cesium-ion/content/cesium-moon-terrain/', hoverColor: '#6fa8ff' },

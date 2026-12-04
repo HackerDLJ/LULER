@@ -165,6 +165,7 @@ Made for the NASA Space Apps Challenge 2026.
 - **LULER Rover** (Surface → Rover simulation): our rover survey built on the [REGOLITH](https://github.com/winchxyz/moon-rover) engine by winch (MIT licence, kept in `web/public/rover/LICENSE`). We changed the terrain to the real NASA LOLA elevation of the chosen site, and rewrote the missions, text and branding. Small rocks and craters are procedural detail.
 - **Regolith detail texture** (Walk the site): from "Moon Terrain" by abhayexe, CC-BY 4.0 (Sketchfab), tiled over the NASA terrain close to the camera.
 - **Spacecraft models (Sketchfab, credited in the app):** Chandrayaan-3 Vikram by akareactor (CC-BY 4.0), Chandrayaan-2 by tashtego (CC-BY 4.0).
+- **Apollo Moon rocks:** 20 real lunar samples from Apollo 11, 12, 14, 15, 16 and 17, scanned by NASA Astromaterials 3D (NASA Acquisition & Curation Office, public domain), simplified and compressed for the web.
 - **SLS Block 1:** NASA 3D Resources model (NASA Science), converted from NASA's Blender file to a web model with small parts such as rivets and bolts removed.
 - **Saturn V:** NASA 3D Resources model by NASA/Michael D. Carbajal, used in the Spacecraft catalogue, the Apollo stack disassembly and the launch simulation.
 

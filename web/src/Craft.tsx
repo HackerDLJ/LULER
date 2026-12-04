@@ -11,10 +11,10 @@ import { decodeB64 } from './data';
 import { FACTS } from './events';
 import ModelViewer from './rb/ModelViewer.jsx';
 // .glb models shown in the React Bits ModelViewer; the Lunar Module, LRO, Orion (STL) and the Apollo stack keep the custom viewer
-const MV = new Set<string>(['llcd', 'vikram', 'chandrayaan2', 'sls', 'saturnv']);
+const MV = new Set<string>(['llcd', 'vikram', 'chandrayaan2', 'sls', 'saturnv', 'rocks']);
 
 interface Props { site: Site; base: string; chrome?: ReactNode }
-type Which = 'lm' | 'lro' | 'llcd' | 'orion' | 'stack' | 'vikram' | 'chandrayaan2' | 'sls' | 'saturnv';
+type Which = 'lm' | 'lro' | 'llcd' | 'orion' | 'stack' | 'vikram' | 'chandrayaan2' | 'sls' | 'saturnv' | 'rocks';
 const MODEL: Record<string, { title: string; credit: string; text: string }> = {
   lm: { title: 'Apollo Lunar Module', credit: 'NASA 3D Resources: Apollo Lunar Module', text: 'The two-stage lander flown on every Apollo landing. The gold descent stage stayed on the Moon; the ascent stage carried the two astronauts back to orbit.' },
   lro: { title: 'Lunar Reconnaissance Orbiter', credit: 'NASA 3D Resources: Lunar Reconnaissance Orbiter', text: 'In lunar orbit since 2009. Its LOLA laser altimeter measured the terrain and its cameras took the imagery that this whole application is built on.' },
@@ -28,6 +28,8 @@ MODEL.chandrayaan2 = { title: 'Chandrayaan-2 (ISRO)', credit: '"Chandrayaan-2 in
 MODEL.sls = { title: 'Space Launch System Block 1 (NASA)', credit: 'NASA 3D Resources: Space Launch System (SLS) Block 1, printable model (NASA Science), coloured by LULER', text: 'NASA\'s Moon rocket for Artemis. It flew Artemis I in November 2022 and carries Orion and its crew toward the Moon.' };
 MODEL.saturnv = { title: 'Saturn V (NASA)', credit: 'NASA 3D Resources: Saturn V (NASA/Michael D. Carbajal)', text: 'The rocket that launched every Apollo Moon landing, 110.6 m tall. It is still one of the most powerful rockets ever flown.' };
 const SKETCHFAB = new Set(['vikram', 'chandrayaan2']);
+MODEL.rocks = { title: 'Moon rocks from this landing site', credit: 'NASA/Astromaterials 3D, NASA Acquisition & Curation Office (public domain)', text: '' };
+interface Rock { id: string; name: string; site: string; type: string; where: string; story: string; url: string }
 /** The Saturn V that launched each Apollo landing (NASA SP-4206 Appendix C; NASA Apollo/Saturn flight summary). All from Kennedy Launch Complex 39A. */
 const LAUNCH: Record<string, string> = {
   'apollo-11': 'Saturn V SA-506, 16 July 1969',
@@ -51,9 +53,14 @@ export default function Craft({ site, base, chrome }: Props) {
   const [which, setWhich] = useState<Which>(hasLm ? 'lm' : 'lro');
   const [state, setState] = useState('Loading NASA 3D model…');
   const [exp, setExp] = useState(0);
+  const [rocks, setRocks] = useState<Rock[]>([]);
+  const [rock, setRock] = useState(0);
+  useEffect(() => { let on = true; fetch(`${base}rocks/rocks.json`).then((r) => r.json()).then((j: Rock[]) => on && setRocks(j)).catch(() => {}); return () => { on = false; }; }, [base]);
+  const here = rocks.filter((r) => r.site === site.id);
+  const cur = here[Math.min(rock, Math.max(0, here.length - 1))];
   const expT = useRef(0);
   const setE = (v: number) => { expT.current = v; setExp(v); };
-  useEffect(() => { setWhich(site.group === 'Apollo' ? 'lm' : 'lro'); }, [site.id, site.group]);
+  useEffect(() => { setWhich(site.group === 'Apollo' ? 'lm' : 'lro'); setRock(0); }, [site.id, site.group]);
 
   useEffect(() => {
     const el = host.current;
@@ -163,7 +170,7 @@ export default function Craft({ site, base, chrome }: Props) {
   return (
     <div className="stage">
       <div ref={host} className="gl" />
-      {MV.has(which) && <div className="craft-mv"><ModelViewer key={which} url={`${base}${which}.glb`} width="100%" height="100%" environment="studio" environmentIntensity={0.9} exposure={1.1} autoRotate autoRotateSpeed={0.35} fit={which === 'sls' || which === 'saturnv' ? 0.92 : 0.78} minZoom={0.6} maxZoom={4} hoverTilt={0.12} float={0.25} shadow={false} tilt={which === 'sls' || which === 'saturnv' ? 4 : 12} /></div>}
+      {MV.has(which) && (which !== 'rocks' || cur) && <div className="craft-mv"><ModelViewer key={which === 'rocks' ? `rock-${cur?.id}` : which} url={which === 'rocks' && cur ? `${base}rocks/${cur.id}.glb` : `${base}${which}.glb`} width="100%" height="100%" environment="studio" environmentIntensity={0.9} exposure={1.1} autoRotate autoRotateSpeed={0.35} fit={which === 'sls' || which === 'saturnv' ? 0.92 : 0.78} minZoom={0.6} maxZoom={4} hoverTilt={0.12} float={0.25} shadow={false} tilt={which === 'sls' || which === 'saturnv' ? 4 : 12} /></div>}
       {chrome}
       {state && <p className="stage-msg">{state}</p>}
       <div className="hud-bottom">
@@ -178,11 +185,17 @@ export default function Craft({ site, base, chrome }: Props) {
             <button type="button" className={which === 'sls' ? 'on' : ''} onClick={() => setWhich('sls')}>SLS (Artemis)</button>
             <button type="button" className={which === 'vikram' ? 'on' : ''} onClick={() => setWhich('vikram')}>Chandrayaan-3 Vikram</button>
             <button type="button" className={which === 'chandrayaan2' ? 'on' : ''} onClick={() => setWhich('chandrayaan2')}>Chandrayaan-2</button>
+            {here.length > 0 && <button type="button" className={which === 'rocks' ? 'on' : ''} onClick={() => setWhich('rocks')}>Moon rocks from here ({here.length})</button>}
           </div>
           {which === 'stack' && (<div className="simctl"><button type="button" onClick={() => setE(0)}>Assemble</button><input type="range" min={0} max={1} step={0.01} value={exp} onChange={(e) => setE(+e.target.value)} aria-label="Disassemble" style={{ flex: 1, minWidth: 160 }} /><button type="button" onClick={() => setE(1)}>Disassemble</button></div>)}
-          <h2>{which === 'lm' && f && hasLm ? f.craft : MODEL[which].title}</h2>
+          {which === 'rocks' && here.length > 1 && (<div className="simctl">{here.map((r, i) => <button type="button" key={r.id} className={cur?.id === r.id ? 'on' : ''} onClick={() => setRock(i)}>{r.name}</button>)}</div>)}
+          <h2>{which === 'rocks' && cur ? `Lunar sample ${cur.name}` : which === 'lm' && f && hasLm ? f.craft : MODEL[which].title}</h2>
           <p className="meta">3D model: {MODEL[which].credit} · drag to rotate · {MV.has(which) ? 'pinch or ⌘/Ctrl + scroll to zoom · double-click to reset' : 'scroll to zoom'}</p>
-          <p className="stat"><span>{MODEL[which].text}</span></p>
+          {which === 'rocks' && cur ? (<>
+            <p className="stat"><span><b>{cur.type}</b> · picked up at {cur.where}</span></p>
+            <p className="stat"><span>{cur.story} <a href={cur.url} target="_blank" rel="noopener noreferrer">More on this rock at NASA ↗</a></span></p>
+            <p className="muted">A real rock brought back from this landing site, rebuilt in 3D by NASA's Astromaterials 3D project from many high-resolution photos.</p>
+          </>) : <p className="stat"><span>{MODEL[which].text}</span></p>}
           {(which === 'saturnv' || which === 'stack') && LAUNCH[site.id] && <p className="stat"><span><b>{site.name}</b> launched on {LAUNCH[site.id]}, from Kennedy Space Center Launch Complex 39A. This NASA model shows the same rocket.</span></p>}
           {f && (
             <div className="facts">
