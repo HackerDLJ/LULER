@@ -25,9 +25,9 @@ MODEL.llcd = { title: 'Lunar Laser Communications Demonstration (LLCD)', credit:
 MODEL.orion = { title: 'Orion crew capsule', credit: 'NASA 3D Resources: Orion Capsule', text: 'The capsule that carries Artemis astronauts to lunar orbit and back. It rides on top of the SLS rocket with a service module for power and propulsion, and returns to Earth at about 40,000 km/h under a heat shield. It does not land on the Moon: a separate lander takes the crew down to the surface.' };
 MODEL.vikram = { title: 'Chandrayaan-3 Vikram lander (ISRO)', credit: '"ISRO Chandrayyan-3 Mission Lander Module Vikram" by akareactor, CC-BY 4.0 (Sketchfab)', text: 'India\'s Vikram touched down near the lunar south pole on 23 August 2023, the first landing that close to the pole. The site, named Shiv Shakti point, is one of the sites in LULER.' };
 MODEL.chandrayaan2 = { title: 'Chandrayaan-2 (ISRO)', credit: '"Chandrayaan-2 in flight configuration" by tashtego, CC-BY 4.0 (Sketchfab)', text: 'Orbiter, lander and rover launched together in 2019. The lander was lost during descent, but the orbiter still maps the Moon from orbit today.' };
-MODEL.sls = { title: 'Space Launch System Block 1 (NASA)', credit: '"NASA SLS Block 1 Crew V4" by Clarence365, CC-BY 4.0 (Sketchfab)', text: 'NASA\'s Moon rocket for Artemis. It flew Artemis I in November 2022 and carries Orion and its crew toward the Moon.' };
+MODEL.sls = { title: 'Space Launch System Block 1 (NASA)', credit: 'NASA 3D Resources: Space Launch System (SLS) Block 1, printable model (NASA Science), coloured by LULER', text: 'NASA\'s Moon rocket for Artemis. It flew Artemis I in November 2022 and carries Orion and its crew toward the Moon.' };
 MODEL.saturnv = { title: 'Saturn V (NASA)', credit: 'NASA 3D Resources: Saturn V (NASA/Michael D. Carbajal)', text: 'The rocket that launched every Apollo Moon landing, 110.6 m tall. It is still one of the most powerful rockets ever flown.' };
-const SKETCHFAB = new Set(['vikram', 'chandrayaan2', 'sls']);
+const SKETCHFAB = new Set(['vikram', 'chandrayaan2']);
 /** The Saturn V that launched each Apollo landing (NASA SP-4206 Appendix C; NASA Apollo/Saturn flight summary). All from Kennedy Launch Complex 39A. */
 const LAUNCH: Record<string, string> = {
   'apollo-11': 'Saturn V SA-506, 16 July 1969',
