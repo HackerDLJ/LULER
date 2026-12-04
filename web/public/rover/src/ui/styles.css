@@ -675,3 +675,5 @@ kbd{display:inline-block;min-width:20px;text-align:center;padding:2px 6px;border
 @media (max-height:400px){
   #touch{--stick:124px;--k:.92}
 }
+
+.hint.credit{margin-top:6px;opacity:.75}.hint.credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
