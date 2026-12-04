@@ -192,7 +192,7 @@ export default function Globe3D({ sites, selected, t, globe, textureUrl, onPick,
     gl.load(base + 'llcd.glb', (r) => { const g = r.scene; fitModel(g, 0.04); const h = new THREE.Group(); h.add(g); addCraft(h, 1.3, 0.55, 0.35, 2); }, undefined, () => {});
     new STLLoader().load(base + 'orion.stl', (geo) => {
       geo.computeVertexNormals(); const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xd9dde6, metalness: 0.4, roughness: 0.45 }));
-      fitModel(m, 0.06); const h = new THREE.Group(); h.add(m); addCraft(h, 1.9, 0.3, 0.9, 4);
+      fitModel(m, 0.06); const h = new THREE.Group(); h.add(m); addCraft(h, 1.42, 0.38, 0.9, 4);
     }, undefined, () => {});
     gl.load(base + 'sun.glb', (r) => { // NASA 3D Resources Sun model, when present
       const g = r.scene; fitModel(g, 1.6);
