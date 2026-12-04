@@ -4,6 +4,9 @@ All notable versions of LULER. Releases are tagged in git (`vX.Y.Z`).
 
 > **Versions 1 to 6** were built before the project was under version control, so their source code was not saved separately. Each of them is preserved as the **actual compiled website from that milestone**, with its real build date, on the [`history`](../../tree/history) branch, tagged `v1.0.0` to `v6.0.0`. To run one: `git checkout v3.0.0 && python3 -m http.server 8080`. The source code for every feature is on `main` from v7.0.0 on, where every change is its own commit and every release its own tag.
 
+## v7.43.1 · 2026-12-04
+- **Larger Moon at start-up:** the 3D globe now fills the free space between the tabs and the info panel (about a third bigger on desktop, a little bigger on phones).
+
 ## v7.43.0 · 2026-12-04
 - **3D views no longer hide behind the info panel.** The 3D globe, the site terrain, the launch-to-landing mission and the spacecraft catalogue now centre and size the model in the free space between the top bar and the panel at the bottom, on desktop, laptop and phone. Models load into that space instead of the middle of the screen.
 - **Spacecraft catalogue:** the button row stays on one line and scrolls sideways; Chandrayaan-2 key facts and the Moon-rock stories open from small "Key facts" and "Story" buttons; the Apollo site details show only with the Apollo Lunar Module.

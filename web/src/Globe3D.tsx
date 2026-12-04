@@ -256,7 +256,7 @@ export default function Globe3D({ sites, selected, t, globe, textureUrl, onPick,
       gridLabels.push({ node: mk(text, 'regionlab'), p: ll(la, lo, 1.004, new THREE.Vector3()), grid: false });
 
     const cam = new THREE.PerspectiveCamera(40, w() / h(), 0.01, 2000);
-    const fitView = makeFitView(renderer.domElement, 0.8);
+    const fitView = makeFitView(renderer.domElement, (w) => (w <= 560 ? 0.72 : 0.6));
     const home = new THREE.Vector3();
     let pristine = true; // until the user moves the view, it keeps opening on the lit, Earth-facing side
     const setHome = (tt: number) => {

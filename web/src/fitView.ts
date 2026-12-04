@@ -6,7 +6,7 @@ import type * as THREE from 'three';
  * `fill` is roughly how much of the screen height the subject filled on its own.
  * Call once per frame before rendering; the layout is measured a few times a second.
  */
-export function makeFitView(canvas: HTMLCanvasElement, fill = 0.7, maxZoomOut = 3.4) {
+export function makeFitView(canvas: HTMLCanvasElement, fill: number | ((w: number) => number) = 0.7, maxZoomOut = 3.4) {
   let n = 0, k = 1, cy = 0, on = false;
   const measure = () => {
     const W = canvas.clientWidth, H = canvas.clientHeight;
@@ -19,7 +19,8 @@ export function makeFitView(canvas: HTMLCanvasElement, fill = 0.7, maxZoomOut = 
     const free = bottom - top;
     on = bottom < H - 8;
     cy = (top + bottom) / 2;
-    k = Math.min(maxZoomOut, Math.max(1, (fill * H) / free));
+    const f = typeof fill === 'function' ? fill(W) : fill;
+    k = Math.min(maxZoomOut, Math.max(1, (f * H) / free));
   };
   return (cam: THREE.PerspectiveCamera) => {
     if (n++ % 12 === 0) measure();
