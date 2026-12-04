@@ -2,6 +2,7 @@ import { realStars } from './stars';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { pixelCap, setSettings, useSettings } from './settings';
 import * as THREE from 'three';
+import { makeFitView } from './fitView';
 import { gsap } from 'gsap';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
@@ -255,6 +256,7 @@ export default function Globe3D({ sites, selected, t, globe, textureUrl, onPick,
       gridLabels.push({ node: mk(text, 'regionlab'), p: ll(la, lo, 1.004, new THREE.Vector3()), grid: false });
 
     const cam = new THREE.PerspectiveCamera(40, w() / h(), 0.01, 2000);
+    const fitView = makeFitView(renderer.domElement, 0.8);
     const home = new THREE.Vector3();
     let pristine = true; // until the user moves the view, it keeps opening on the lit, Earth-facing side
     const setHome = (tt: number) => {
@@ -416,6 +418,7 @@ export default function Globe3D({ sites, selected, t, globe, textureUrl, onPick,
       for (let i = 0; i < markers.length; i++) markers[i].visible = shown(i) && pos[i].dot(cam.position) > 1.0;
       ring.visible = !!pos[cur] && pos[cur].dot(cam.position) > 1.0;
       ring.scale.setScalar(pulse.s); (ring.material as THREE.SpriteMaterial).opacity = pulse.o;
+      fitView(cam);
       renderer.render(scene, cam);
 
       const camDist = cam.position.length();

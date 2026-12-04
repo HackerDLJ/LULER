@@ -3,6 +3,7 @@ import { getSettings, pixelCap } from './settings';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
+import { makeFitView } from './fitView';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
@@ -54,6 +55,7 @@ export default function Mission({ base, chrome, onLand }: Props) {
     el.appendChild(renderer.domElement);
     const scene = new THREE.Scene(); scene.background = new THREE.Color(0x000004);
     const cam = new THREE.PerspectiveCamera(40, W() / H(), 0.05, 20000);
+    const fitView = makeFitView(renderer.domElement, 0.72, 2.6);
     const sun = new THREE.DirectionalLight(0xfff4e0, 2.1); sun.position.set(-30, 12, 40); scene.add(sun);
     scene.add(new THREE.AmbientLight(0x8fa6c8, 0.12), new THREE.HemisphereLight(0x9ec4ff, 0x202030, 0.25));
     const star = realStars(9000, 2.2, false); // real stars: Yale Bright Star Catalogue (NASA HEASARC)
@@ -159,6 +161,7 @@ export default function Mission({ base, chrome, onLand }: Props) {
       }
       upd(tRef.current, dt);
       const now = performance.now(); if (now - lastSet > 120) { lastSet = now; setT(tRef.current); }
+      fitView(cam);
       comp.render();
     };
     (window as any).__mission = { set: (v: number) => { tRef.current = v; }, step: (v: number) => { upd(v, 1); comp.render(); } };

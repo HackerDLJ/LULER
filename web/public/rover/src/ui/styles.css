@@ -677,3 +677,5 @@ kbd{display:inline-block;min-width:20px;text-align:center;padding:2px 6px;border
 }
 
 .hint.credit{margin-top:6px;opacity:.75}.hint.credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.rover-embedded .hint.credit{display:none}
+@media (max-width:560px){.rover-embedded .menu .hint{display:none}}

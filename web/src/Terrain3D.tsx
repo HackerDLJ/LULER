@@ -1,6 +1,7 @@
 import { realStars } from './stars';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
+import { makeFitView } from './fitView';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { Common, Site } from './data';
 import { decodeB64 } from './data';
@@ -326,6 +327,7 @@ export default function Terrain3D({ site, common, t, mastM, base, textured, mode
 
     // Cameras
     const orbitCam = new THREE.PerspectiveCamera(45, w() / hgt(), 0.002, 100000);
+    const fitView = makeFitView(renderer.domElement, 0.55, 1.8);
     orbitCam.position.set(half * 0.9, half * 0.75, half * 1.1);
     const controls = new OrbitControls(orbitCam, renderer.domElement);
     controls.target.set(0, 0, 0);
@@ -560,6 +562,7 @@ export default function Terrain3D({ site, common, t, mastM, base, textured, mode
       if (mode !== 'lander') {
         if (intro > 0.002 && mode === 'orbit') { intro *= 0.9; orbitCam.position.copy(home).multiplyScalar(1 + 2.2 * intro); }
         controls.update();
+        fitView(orbitCam);
         renderer.render(scene, orbitCam);
         placeDir(sunL, sunDisc.position);
         placeDir(earthL, earthDisc.position);

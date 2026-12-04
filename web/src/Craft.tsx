@@ -2,6 +2,7 @@ import { realStars } from './stars';
 import { pixelCap } from './settings';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
+import { makeFitView } from './fitView';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
@@ -62,8 +63,14 @@ export default function Craft({ site, base, chrome }: Props) {
   const [which, setWhich] = useState<Which>(hasLm ? 'lm' : 'lro');
   const [state, setState] = useState('Loading NASA 3D model…');
   const [exp, setExp] = useState(0);
+  const hudRef = useRef<HTMLDivElement>(null);
+  const hudH = useRef(0);
+  const [hudPx, setHudPx] = useState(0);
+  useEffect(() => { const e = hudRef.current; if (!e) return; const ro = new ResizeObserver(() => { hudH.current = e.offsetHeight; setHudPx(e.offsetHeight); }); ro.observe(e); return () => ro.disconnect(); }, []);
   const [rocks, setRocks] = useState<Rock[]>([]);
   const [rock, setRock] = useState(0);
+  const [more, setMore] = useState(false);
+  useEffect(() => { setMore(false); }, [which, rock]);
   useEffect(() => { let on = true; fetch(`${base}rocks/rocks.json`).then((r) => r.json()).then((j: Rock[]) => on && setRocks(j)).catch(() => {}); return () => { on = false; }; }, [base]);
   const here = rocks.filter((r) => r.site === site.id);
   const cur = here[Math.min(rock, Math.max(0, here.length - 1))];
@@ -96,6 +103,7 @@ export default function Craft({ site, base, chrome }: Props) {
     const cam = new THREE.PerspectiveCamera(38, w() / h(), 0.05, 2000);
     cam.position.set(6.5, 3.2, 7.5);
     const controls = new OrbitControls(cam, renderer.domElement);
+    const fitView = makeFitView(renderer.domElement, 0.62);
     controls.enableDamping = true;
     controls.autoRotate = true;
     controls.autoRotateSpeed = 0.8;
@@ -168,7 +176,7 @@ export default function Craft({ site, base, chrome }: Props) {
     }).catch((e) => live && setState(String(e)));
     let raf = 0;
     let ec = 0;
-    const loop = () => { raf = requestAnimationFrame(loop); if (stackUpdate) { ec += (expT.current - ec) * 0.06; stackUpdate(ec); } controls.update(); renderer.render(scene, cam); if (labelR) labelR.render(scene, cam); };
+    const loop = () => { raf = requestAnimationFrame(loop); if (which !== 'stack') fitView(cam); if (stackUpdate) { ec += (expT.current - ec) * 0.06; stackUpdate(ec); } controls.update(); renderer.render(scene, cam); if (labelR) labelR.render(scene, cam); };
     loop();
     const ro = new ResizeObserver(() => { renderer.setSize(w(), h()); labelR?.setSize(w(), h()); cam.aspect = w() / h(); cam.updateProjectionMatrix(); });
     ro.observe(el);
@@ -179,10 +187,10 @@ export default function Craft({ site, base, chrome }: Props) {
   return (
     <div className="stage">
       <div ref={host} className="gl" />
-      {MV.has(which) && (which !== 'rocks' || cur) && <div className="craft-mv"><ModelViewer key={which === 'rocks' ? `rock-${cur?.id}` : which} url={which === 'rocks' && cur ? `${base}rocks/${cur.id}.glb` : `${base}${which}.glb`} width="100%" height="100%" environment="studio" environmentIntensity={0.9} exposure={1.1} autoRotate autoRotateSpeed={0.35} fit={which === 'sls' || which === 'saturnv' ? 0.92 : 0.78} minZoom={0.6} maxZoom={4} hoverTilt={0.12} float={0.25} shadow={false} tilt={which === 'sls' || which === 'saturnv' ? 4 : 12} /></div>}
+      {MV.has(which) && (which !== 'rocks' || cur) && <div className="craft-mv" style={{ bottom: `min(${Math.round(hudPx * 0.9)}px, calc(100% - var(--mvTop) - 240px))` }}><ModelViewer key={which === 'rocks' ? `rock-${cur?.id}` : which} url={which === 'rocks' && cur ? `${base}rocks/${cur.id}.glb` : `${base}${which}.glb`} width="100%" height="100%" environment="studio" environmentIntensity={0.9} exposure={1.1} autoRotate autoRotateSpeed={0.35} fit={which === 'sls' || which === 'saturnv' ? 0.92 : which === 'rocks' ? 1.05 : 0.95} minZoom={0.6} maxZoom={4} hoverTilt={0.12} float={0.25} shadow={false} tilt={which === 'sls' || which === 'saturnv' ? 4 : 12} /></div>}
       {chrome}
       {state && <p className="stage-msg">{state}</p>}
-      <div className="hud-bottom">
+      <div className="hud-bottom" ref={hudRef}>
         <div className="hud2 craft">
           <div className="simctl">
             <button type="button" className={which === 'lm' ? 'on' : ''} onClick={() => setWhich('lm')}>Apollo Lunar Module</button>
@@ -202,15 +210,16 @@ export default function Craft({ site, base, chrome }: Props) {
           <p className="meta">3D model: {MODEL[which].credit} · drag to rotate · {MV.has(which) ? 'pinch or ⌘/Ctrl + scroll to zoom · double-click to reset' : 'scroll to zoom'}</p>
           {which === 'rocks' && cur ? (<>
             <p className="stat"><span><b>{cur.type}</b> · picked up at {cur.where}</span></p>
-            <p className="stat"><span>{cur.story} <a href={cur.url} target="_blank" rel="noopener noreferrer">More on this rock at NASA ↗</a></span></p>
-            <p className="muted">A real rock brought back from this landing site, rebuilt in 3D by NASA's Astromaterials 3D project from many high-resolution photos.</p>
+            <button type="button" className="more-btn" onClick={() => setMore(!more)} aria-expanded={more}>Story {more ? '▴' : '▾'}</button>
+            {more && <div className="facts c2"><p>{cur.story} <a href={cur.url} target="_blank" rel="noopener noreferrer">More on this rock at NASA ↗</a></p><p className="muted">A real rock from this landing site, rebuilt in 3D by NASA's Astromaterials 3D project from many high-resolution photos.</p></div>}
           </>) : <p className="stat"><span>{MODEL[which].text}</span></p>}
           {(which === 'saturnv' || which === 'stack') && LAUNCH[site.id] && <p className="stat"><span><b>{site.name}</b> launched on {LAUNCH[site.id]}, from Kennedy Space Center Launch Complex 39A. This NASA model shows the same rocket.</span></p>}
-          {which === 'chandrayaan2' && (<div className="facts c2">
+          {which === 'chandrayaan2' && <button type="button" className="more-btn" onClick={() => setMore(!more)} aria-expanded={more}>Key facts {more ? '▴' : '▾'}</button>}
+          {which === 'chandrayaan2' && more && (<div className="facts c2">
             {FACTS_C2.rows.map(([k, v]) => <p key={k}><b>{k}</b> · {v}</p>)}
             <p className="muted">Sources: {FACTS_C2.src.map(([t, u], i) => <span key={u}>{i ? ' · ' : ''}<a href={u} target="_blank" rel="noopener noreferrer">{t} ↗</a></span>)}</p>
           </div>)}
-          {f && (
+          {f && which === 'lm' && (
             <div className="facts">
               <p><b>{site.name}</b> · {f.craft}</p>
               <p>{f.when} · {f.who}</p>
@@ -218,7 +227,7 @@ export default function Craft({ site, base, chrome }: Props) {
               {!hasLm && <p className="muted">NASA's 3D Resources has no model of this spacecraft, so the Landing view uses a generic lander shape for {site.name}.</p>}
             </div>
           )}
-          {!f && <p className="muted">{site.name} has no landed mission yet. The Landing view uses a generic lander shape here.</p>}
+          {!f && which === 'lm' && <p className="muted">{site.name} has no landed mission yet. The Landing view uses a generic lander shape here.</p>}
         </div>
       </div>
     </div>
